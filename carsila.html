@@ -1,0 +1,774 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Sila | Product Case Study</title>
+
+<style>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+  line-height: 1.7;
+}
+nav {
+  background: #0b1220;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+nav a {
+  color: #cbd5e1;
+  text-decoration: none;
+}
+.hero {
+  background: linear-gradient(135deg,#0b1220,#172b4d);
+  color: white;
+  padding: 70px 8%;
+}
+.hero h1 {
+  font-size: clamp(42px,7vw,70px);
+  margin: 10px 0;
+}
+.hero h2 {
+  color: #e2e8f0;
+  font-weight: 500;
+}
+.eyebrow {
+  color: #60a5fa;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 35px 6%;
+}
+h2 { font-size: 28px; }
+h3 { color: #0f172a; }
+.label {
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  gap: 20px;
+}
+.card {
+  background: white;
+  padding: 25px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 5px 15px #00000008;
+}
+.tag {
+  display: inline-block;
+  background: #eff6ff;
+  color: #2563eb;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 12px;
+  margin: 4px;
+}
+.btn, button {
+  display: inline-block;
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 5px 0;
+}
+button:hover, .btn:hover {
+  background: #1d4ed8;
+}
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.step {
+  flex: 1;
+  min-width: 130px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 18px;
+  text-align: center;
+  border-radius: 10px;
+}
+.arrow {
+  color: #2563eb;
+  font-size: 24px;
+}
+.roadmap {
+  border-left: 4px solid #2563eb;
+  padding-left: 25px;
+}
+.phase {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+th, td {
+  padding: 14px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+th {
+  background: #0f172a;
+  color: white;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  margin: 8px 0 15px;
+}
+input[type="range"] {
+  padding: 0;
+  accent-color: #2563eb;
+}
+.metric {
+  background: #eff6ff;
+  border-radius: 12px;
+  padding: 20px;
+}
+.metric strong {
+  display: block;
+  color: #2563eb;
+  font-size: 30px;
+}
+.note {
+  font-size: 13px;
+  color: #64748b;
+}
+.demo {
+  max-width: 430px;
+  margin: auto;
+  border: 8px solid #0f172a;
+  border-radius: 28px;
+  background: white;
+  padding: 25px;
+}
+.demo-header {
+  background: #0f172a;
+  color: white;
+  padding: 15px;
+  text-align: center;
+  border-radius: 12px;
+}
+.vehicle {
+  background: #f1f5f9;
+  padding: 18px;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+.success {
+  background: #dcfce7;
+  color: #166534;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+details {
+  padding: 15px;
+  border-bottom: 1px solid #e2e8f0;
+}
+summary {
+  cursor: pointer;
+  color: #2563eb;
+  font-weight: 600;
+}
+footer {
+  background: #0b1220;
+  color: #cbd5e1;
+  padding: 30px;
+  text-align: center;
+}
+footer a { color: #60a5fa; }
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="index.html"><strong>DK. Portfolio</strong></a>
+<a href="#demo">Interactive Demo</a>
+<a href="#roadmap">Roadmap</a>
+<a href="#revenue">Business Model</a>
+</nav>
+
+<header class="hero">
+<div class="eyebrow">INDEPENDENT PRODUCT DEVELOPMENT</div>
+<h1>Car Sila</h1>
+<h2>Smarter vehicle recovery through QR technology.</h2>
+<p>Automotive SaaS | Fleet Management | Subscription Model</p>
+<a class="btn" href="#demo">Try Interactive Demo</a>
+</header>
+
+<section>
+<div class="label">01 / PRODUCT OVERVIEW</div>
+<h2>Connecting lost vehicles with their owners</h2>
+
+<div class="grid">
+<div class="card">
+<h3>Product Vision</h3>
+<p>Provide rental fleet operators with a simple,
+accessible and cost-effective way to reconnect
+with missing vehicles using QR technology.</p>
+</div>
+
+<div class="card">
+<h3>My Contribution</h3>
+<p>Collaborated with an overseas development team
+on an independent QR-enabled vehicle recovery
+product for the rental car industry.</p>
+</div>
+
+<div class="card">
+<h3>Business Model</h3>
+<p>Subscription-based automotive software
+targeting rental businesses and fleet operators.</p>
+</div>
+</div>
+
+<p class="note">This case study includes proposed product
+features and illustrative portfolio prototypes.
+Commercial launch status and actual results are not claimed.</p>
+</section>
+
+<section>
+<div class="label">02 / PRODUCT DISCOVERY</div>
+<h2>Understanding the customer problem</h2>
+
+<div class="grid">
+<div class="card">
+<h3>Pain Points</h3>
+<ul>
+<li>Missing rental vehicles</li>
+<li>Difficulty identifying vehicle owners</li>
+<li>Manual recovery coordination</li>
+<li>Potential revenue loss from vehicle downtime</li>
+<li>Limited communication with members of the public</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Product Hypothesis</h3>
+<p>If rental vehicles carry a unique QR code,
+members of the public can contact the owner
+without needing to identify the rental company
+through traditional channels.</p>
+<p>This could reduce communication friction
+and improve recovery opportunities.</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="label">03 / CUSTOMER SEGMENTS</div>
+<h2>Target customer personas</h2>
+
+<div class="grid">
+<div class="card">
+<h3>Rental Fleet Owner</h3>
+<p>Needs to minimise vehicle downtime,
+protect assets and manage multiple vehicles.</p>
+<span class="tag">Primary Customer</span>
+</div>
+
+<div class="card">
+<h3>Rideshare Fleet Operator</h3>
+<p>Needs an accessible vehicle identification
+solution across a distributed rental fleet.</p>
+<span class="tag">Secondary Customer</span>
+</div>
+
+<div class="card">
+<h3>Member of the Public</h3>
+<p>Needs a quick and safe way to report
+a discovered vehicle without exposing
+unnecessary personal information.</p>
+<span class="tag">End User</span>
+</div>
+</div>
+</section>
+
+<section>
+<div class="label">04 / CUSTOMER JOURNEY</div>
+<h2>Proposed vehicle recovery workflow</h2>
+
+<div class="flow">
+<div class="step">1. Register vehicle</div>
+<div class="arrow">&#8594;</div>
+<div class="step">2. Generate QR code</div>
+<div class="arrow">&#8594;</div>
+<div class="step">3. Attach QR sticker</div>
+<div class="arrow">&#8594;</div>
+<div class="step">4. Public scans code</div>
+<div class="arrow">&#8594;</div>
+<div class="step">5. Owner notified</div>
+</div>
+</section>
+
+<section id="demo">
+<div class="label">05 / INTERACTIVE PROTOTYPE</div>
+<h2>Vehicle recovery demonstration</h2>
+
+<p>Experience a simulated customer journey after
+discovering a missing rental vehicle.</p>
+
+<div class="demo">
+<div class="demo-header">
+<strong>Car Sila</strong><br>
+Vehicle Identification
+</div>
+
+<div id="scanScreen">
+<div style="text-align:center;padding:25px">
+<div style="font-size:65px">&#128663;</div>
+<h3>Vehicle QR Sticker</h3>
+<p>Simulate scanning a Car Sila vehicle sticker.</p>
+<button onclick="scanVehicle()">Simulate QR Scan</button>
+</div>
+</div>
+
+<div id="vehicleScreen" hidden>
+<div class="vehicle">
+<strong>Vehicle identified</strong>
+<p>Vehicle: Toyota Corolla Hybrid</p>
+<p>Registration: DEMO-01</p>
+<p>Fleet: Example Rental Company</p>
+<p>Status: Reported missing</p>
+</div>
+
+<label>Vehicle location</label>
+<input id="location" maxlength="150"
+placeholder="Example: Shopping centre car park">
+
+<label>Additional information</label>
+<textarea id="message" rows="3" maxlength="500"
+placeholder="Describe where you found the vehicle"></textarea>
+
+<button onclick="notifyOwner()">
+Simulate Owner Notification
+</button>
+
+<div id="confirmation" class="success"
+role="status" hidden></div>
+
+<button onclick="resetDemo()"
+style="background:#475569">Reset Demo</button>
+</div>
+
+<p class="note">Portfolio simulation only.
+All vehicle details are fictional. No information
+is transmitted and no real owner is contacted.</p>
+</div>
+</section>
+
+<section>
+<div class="label">06 / MVP DEFINITION</div>
+<h2>Feature prioritisation — MoSCoW</h2>
+
+<div class="table-wrap">
+<table>
+<tr>
+<th>Feature</th>
+<th>Priority</th>
+<th>Business Value</th>
+</tr>
+<tr>
+<td>Vehicle registration</td>
+<td>Must Have</td>
+<td>Core vehicle identification</td>
+</tr>
+<tr>
+<td>Unique QR generation</td>
+<td>Must Have</td>
+<td>Enables vehicle scanning</td>
+</tr>
+<tr>
+<td>Mobile contact page</td>
+<td>Must Have</td>
+<td>Connects finder with owner</td>
+</tr>
+<tr>
+<td>Secure owner notification</td>
+<td>Must Have</td>
+<td>Supports recovery coordination</td>
+</tr>
+<tr>
+<td>Fleet management dashboard</td>
+<td>Should Have</td>
+<td>Manages multiple vehicles</td>
+</tr>
+<tr>
+<td>Subscription billing</td>
+<td>Should Have</td>
+<td>Enables commercialisation</td>
+</tr>
+<tr>
+<td>Scan analytics</td>
+<td>Could Have</td>
+<td>Product usage insights</td>
+</tr>
+<tr>
+<td>Live GPS tracking</td>
+<td>Won't Have in MVP</td>
+<td>Additional cost and complexity</td>
+</tr>
+</table>
+</div>
+<p class="note">Proposed prioritisation for this case study.</p>
+</section>
+
+<section>
+<div class="label">07 / PRODUCT REQUIREMENTS</div>
+<h2>User stories and acceptance criteria</h2>
+
+<div class="card">
+
+<details open>
+<summary>US-001 — Register a vehicle</summary>
+<p><strong>User Story:</strong> As a fleet owner,
+I want to register my vehicle so that it can be
+identified through a unique QR code.</p>
+
+<h4>Acceptance Criteria</h4>
+<p><strong>Given</strong> I am an authenticated fleet owner,<br>
+<strong>When</strong> I submit valid vehicle details,<br>
+<strong>Then</strong> the system creates a vehicle record
+and generates a unique QR code.</p>
+
+<p><strong>Given</strong> the vehicle already exists,<br>
+<strong>When</strong> I attempt to register it again,<br>
+<strong>Then</strong> the system displays a duplicate
+registration warning.</p>
+</details>
+
+<details>
+<summary>US-002 — Scan vehicle QR code</summary>
+<p><strong>User Story:</strong> As a member of the public,
+I want to scan a vehicle QR code so that I can
+report its location to the owner.</p>
+
+<h4>Acceptance Criteria</h4>
+<p><strong>Given</strong> the QR code is valid and active,<br>
+<strong>When</strong> I scan it using my smartphone,<br>
+<strong>Then</strong> a mobile-friendly reporting page
+is displayed without requiring an account.</p>
+
+<p><strong>Given</strong> the QR code is invalid or inactive,<br>
+<strong>When</strong> I scan it,<br>
+<strong>Then</strong> the system displays an appropriate
+error without exposing owner information.</p>
+</details>
+
+<details>
+<summary>US-003 — Notify vehicle owner</summary>
+<p><strong>User Story:</strong> As a fleet owner,
+I want to receive a vehicle discovery notification
+so that I can coordinate recovery.</p>
+
+<h4>Acceptance Criteria</h4>
+<p><strong>Given</strong> a valid vehicle report,<br>
+<strong>When</strong> the finder submits the report,<br>
+<strong>Then</strong> the system sends a notification
+to the registered owner and records the report.</p>
+
+<p><strong>Given</strong> notification delivery fails,<br>
+<strong>When</strong> the system detects the failure,<br>
+<strong>Then</strong> the failure is logged and
+handled through a controlled retry process.</p>
+</details>
+
+</div>
+<p class="note">Illustrative product requirements,
+not original confidential development documentation.</p>
+</section>
+
+<section id="roadmap">
+<div class="label">08 / PRODUCT STRATEGY</div>
+<h2>Proposed product roadmap</h2>
+
+<div class="roadmap">
+<div class="phase">
+<span class="tag">PHASE 1</span>
+<h3>MVP — Vehicle Identification</h3>
+<ul>
+<li>Vehicle registration</li>
+<li>Unique QR code generation</li>
+<li>Public reporting page</li>
+<li>Owner notifications</li>
+</ul>
+</div>
+
+<div class="phase">
+<span class="tag">PHASE 2</span>
+<h3>Fleet Management</h3>
+<ul>
+<li>Multi-vehicle dashboard</li>
+<li>Missing vehicle status management</li>
+<li>Vehicle report history</li>
+<li>Fleet user access controls</li>
+</ul>
+</div>
+
+<div class="phase">
+<span class="tag">PHASE 3</span>
+<h3>Commercialisation</h3>
+<ul>
+<li>Subscription billing</li>
+<li>Bulk QR generation</li>
+<li>Customer onboarding</li>
+<li>Product usage analytics</li>
+</ul>
+</div>
+
+<div class="phase">
+<span class="tag">PHASE 4</span>
+<h3>Scale and Expansion</h3>
+<ul>
+<li>Rental platform integrations</li>
+<li>Optional location sharing with consent</li>
+<li>Multilingual support</li>
+<li>Suspicious report detection</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="revenue">
+<div class="label">09 / COMMERCIAL STRATEGY</div>
+<h2>Interactive subscription revenue model</h2>
+
+<div class="card">
+
+<label>Number of subscribed vehicles:
+<strong id="vehicleCount">100</strong></label>
+
+<input type="range" id="vehicles"
+min="0" max="5000" step="50" value="100"
+oninput="calculateRevenue()">
+
+<label>Monthly subscription per vehicle (AUD)</label>
+<select id="price" onchange="calculateRevenue()">
+<option value="2.99">$2.99</option>
+<option value="4.99" selected>$4.99</option>
+<option value="9.99">$9.99</option>
+<option value="14.99">$14.99</option>
+</select>
+
+<div class="grid">
+<div class="metric">
+Monthly Recurring Revenue
+<strong id="mrr">$499.00</strong>
+</div>
+<div class="metric">
+Annual Recurring Revenue
+<strong id="arr">$5,988.00</strong>
+</div>
+</div>
+
+<p class="note">Illustrative gross subscription revenue
+only. Excludes operating expenses, taxes, discounts
+and customer churn. Not actual Car Sila revenue.</p>
+
+</div>
+</section>
+
+<section>
+<div class="label">10 / PRODUCT ANALYTICS</div>
+<h2>Proposed success metrics</h2>
+
+<div class="table-wrap">
+<table>
+<tr>
+<th>KPI</th>
+<th>Measurement</th>
+</tr>
+<tr>
+<td>Registered Vehicles</td>
+<td>Number of active vehicle registrations</td>
+</tr>
+<tr>
+<td>Monthly Recurring Revenue</td>
+<td>Monthly subscription revenue</td>
+</tr>
+<tr>
+<td>QR Scan Conversion</td>
+<td>Submitted reports / valid scan sessions</td>
+</tr>
+<tr>
+<td>Vehicle Recovery Rate</td>
+<td>Recovered vehicles / reported missing vehicles</td>
+</tr>
+<tr>
+<td>Average Recovery Time</td>
+<td>Time from missing report to confirmed recovery</td>
+</tr>
+<tr>
+<td>Customer Churn</td>
+<td>Lost subscribers / opening subscriber count</td>
+</tr>
+<tr>
+<td>Notification Success Rate</td>
+<td>Delivered notifications / attempted notifications</td>
+</tr>
+</table>
+</div>
+</section>
+
+<section>
+<div class="label">11 / RISK AND COMPLIANCE</div>
+<h2>Proposed product guardrails</h2>
+
+<div class="grid">
+<div class="card">
+<h3>Privacy by Design</h3>
+<p>Protect owner contact information.
+Use secure reporting rather than publicly
+displaying personal details.</p>
+</div>
+
+<div class="card">
+<h3>Security</h3>
+<p>Authenticated fleet accounts, access controls,
+revocable QR identifiers and secure data storage.</p>
+</div>
+
+<div class="card">
+<h3>Fraud Prevention</h3>
+<p>Rate limiting, suspicious report detection
+and controls against unauthorised vehicle access.</p>
+</div>
+
+<div class="card">
+<h3>Location Consent</h3>
+<p>Location sharing must be voluntary.
+No hidden tracking or automatic collection
+of a finder’s location.</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="label">12 / PRODUCT MANAGEMENT CAPABILITIES</div>
+<h2>Skills demonstrated through this case study</h2>
+
+<span class="tag">Product Vision</span>
+<span class="tag">Customer Discovery</span>
+<span class="tag">MVP Definition</span>
+<span class="tag">MoSCoW Prioritisation</span>
+<span class="tag">Commercial Strategy</span>
+<span class="tag">Product Roadmap</span>
+<span class="tag">User Stories</span>
+<span class="tag">Acceptance Criteria</span>
+<span class="tag">Risk Management</span>
+<span class="tag">Overseas Development Collaboration</span>
+<span class="tag">Product Analytics</span>
+<span class="tag">SaaS Business Model</span>
+
+<p><a class="btn" href="index.html">
+Back to Portfolio
+</a></p>
+</section>
+
+<footer>
+<p>Car Sila | Product Management Case Study</p>
+<p>Danish Khan</p>
+<a href="https://www.linkedin.com/in/danish-khan-6b1b1062/"
+target="_blank" rel="noopener noreferrer">
+Connect on LinkedIn
+</a>
+</footer>
+
+<script>
+function calculateRevenue() {
+  const vehicles = Number(
+    document.getElementById("vehicles").value
+  );
+  const price = Number(
+    document.getElementById("price").value
+  );
+
+  const format = new Intl.NumberFormat("en-AU", {
+    style: "currency",
+    currency: "AUD"
+  });
+
+  document.getElementById("vehicleCount").textContent =
+    vehicles.toLocaleString();
+
+  document.getElementById("mrr").textContent =
+    format.format(vehicles * price);
+
+  document.getElementById("arr").textContent =
+    format.format(vehicles * price * 12);
+}
+
+function scanVehicle() {
+  document.getElementById("scanScreen").hidden = true;
+  document.getElementById("vehicleScreen").hidden = false;
+}
+
+function notifyOwner() {
+  const location =
+    document.getElementById("location").value.trim();
+
+  if (!location) {
+    alert("Please enter an example vehicle location.");
+    return;
+  }
+
+  const confirmation =
+    document.getElementById("confirmation");
+
+  confirmation.hidden = false;
+  confirmation.textContent =
+    "Simulation successful! An owner notification " +
+    "would be generated for this vehicle at: " +
+    location +
+    ". No real notification has been sent.";
+}
+
+function resetDemo() {
+  document.getElementById("scanScreen").hidden = false;
+  document.getElementById("vehicleScreen").hidden = true;
+  document.getElementById("confirmation").hidden = true;
+  document.getElementById("location").value = "";
+  document.getElementById("message").value = "";
+}
+
+calculateRevenue();
+</script>
+
+</body>
+</html>
