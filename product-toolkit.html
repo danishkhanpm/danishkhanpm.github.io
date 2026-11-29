@@ -1,0 +1,1789 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Management Toolkit | Danish Khan</title>
+
+<style>
+:root {
+  --navy: #0b1220;
+  --blue: #2563eb;
+  --light: #eff6ff;
+  --border: #e2e8f0;
+  --green: #15803d;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #f8fafc;
+  color: #1e293b;
+  font-family: -apple-system, BlinkMacSystemFont,
+  "Segoe UI", Arial, sans-serif;
+  line-height: 1.65;
+}
+
+nav {
+  background: var(--navy);
+  padding: 20px 7%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+nav a {
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+.hero {
+  padding: 70px 7%;
+  background: linear-gradient(135deg,#0b1220,#172b4d);
+  color: white;
+}
+
+.hero h1 {
+  font-size: clamp(36px,6vw,64px);
+  line-height: 1.15;
+  margin: 15px 0;
+}
+
+.hero p {
+  max-width: 850px;
+  color: #cbd5e1;
+  font-size: 18px;
+}
+
+.eyebrow {
+  color: #60a5fa;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+section {
+  max-width: 1250px;
+  margin: auto;
+  padding: 35px 6%;
+  scroll-margin-top: 20px;
+}
+
+h2 {
+  font-size: 29px;
+  line-height: 1.3;
+}
+
+h3 { color: #0f172a; }
+
+.label {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 5px 15px #00000006;
+}
+
+.tool-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: .2s;
+}
+
+.tool-link:hover {
+  border-color: var(--blue);
+  transform: translateY(-3px);
+}
+
+.tool-number {
+  color: var(--blue);
+  font-weight: 800;
+  font-size: 25px;
+}
+
+button, .btn {
+  display: inline-block;
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  margin: 5px 0;
+}
+
+button:hover, .btn:hover {
+  background: #1d4ed8;
+}
+
+.secondary {
+  background: #475569;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  margin: 7px 0 15px;
+  background: white;
+}
+
+input[type="range"] {
+  accent-color: var(--blue);
+  padding: 0;
+}
+
+input[type="checkbox"] {
+  width: auto;
+  margin: 0 10px 0 0;
+  accent-color: var(--blue);
+}
+
+label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.note {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.metric {
+  background: var(--light);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.metric strong {
+  display: block;
+  color: var(--blue);
+  font-size: 29px;
+  overflow-wrap: anywhere;
+}
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 13px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  background: var(--navy);
+  color: white;
+}
+
+td input, td select {
+  min-width: 85px;
+  margin: 0;
+}
+
+.bar {
+  background: var(--border);
+  height: 12px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 8px 0 18px;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--blue);
+  transition: width .25s;
+}
+
+.tag {
+  display: inline-block;
+  border-radius: 20px;
+  background: var(--light);
+  color: var(--blue);
+  font-size: 12px;
+  padding: 5px 12px;
+  margin: 3px;
+  font-weight: 600;
+}
+
+.result {
+  background: var(--light);
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.check-row label {
+  cursor: pointer;
+}
+
+.roadmap-column {
+  background: #f1f5f9;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.roadmap-item {
+  background: white;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.roadmap-item p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.danger {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+footer {
+  background: var(--navy);
+  color: #cbd5e1;
+  padding: 35px;
+  text-align: center;
+}
+
+footer a { color: #60a5fa; }
+
+@media(max-width:600px) {
+  section { padding: 25px 4%; }
+  .card { padding: 16px; }
+  .hero { padding: 45px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="index.html"><strong>DK. Portfolio</strong></a>
+<a href="carsila.html">Car Sila</a>
+<a href="wattle-ai.html">Wattle AI</a>
+<a href="#tools">Product Toolkit</a>
+</nav>
+
+<header class="hero">
+
+<div class="eyebrow">
+PRODUCT STRATEGY | AI | DELIVERY | ANALYTICS
+</div>
+
+<h1>Product Management Toolkit</h1>
+
+<p>
+An interactive collection of product management
+frameworks, decision-making tools and AI simulations
+covering the complete product lifecycle.
+</p>
+
+<p>
+From customer discovery and prioritisation to
+commercial strategy, delivery and responsible AI.
+</p>
+
+<a class="btn" href="#tools">Explore Interactive Tools</a>
+
+</header>
+
+<section id="tools">
+
+<div class="label">PRODUCT MANAGEMENT PLAYGROUND</div>
+
+<h2>Explore the toolkit</h2>
+
+<div class="grid">
+
+<a class="card tool-link" href="#rice">
+<div class="tool-number">01</div>
+<h3>RICE Prioritisation</h3>
+<p>Score features and rank product backlogs.</p>
+</a>
+
+<a class="card tool-link" href="#roadmap">
+<div class="tool-number">02</div>
+<h3>Product Roadmap</h3>
+<p>Plan initiatives across Now, Next and Later.</p>
+</a>
+
+<a class="card tool-link" href="#analytics">
+<div class="tool-number">03</div>
+<h3>Product Analytics</h3>
+<p>Measure adoption, retention and conversion.</p>
+</a>
+
+<a class="card tool-link" href="#budget">
+<div class="tool-number">04</div>
+<h3>Budget Simulator</h3>
+<p>Balance investment, value and compliance.</p>
+</a>
+
+<a class="card tool-link" href="#release">
+<div class="tool-number">05</div>
+<h3>Release Readiness</h3>
+<p>Assess Go/No-Go decisions.</p>
+</a>
+
+<a class="card tool-link" href="#agent">
+<div class="tool-number">06</div>
+<h3>AI Agent Playground</h3>
+<p>Simulate payment exception classification.</p>
+</a>
+
+<a class="card tool-link" href="#governance">
+<div class="tool-number">07</div>
+<h3>AI Governance</h3>
+<p>Evaluate AI risks and required controls.</p>
+</a>
+
+<a class="card tool-link" href="#discovery">
+<div class="tool-number">08</div>
+<h3>Product Discovery</h3>
+<p>Develop hypotheses and validation plans.</p>
+</a>
+
+</div>
+
+<p class="note">
+All scenarios, data, requirements and results are
+independently created for educational and portfolio
+demonstration purposes.
+</p>
+
+</section>
+
+<!-- TOOL 1: RICE -->
+
+<section id="rice">
+
+<div class="label">01 / PRIORITISATION</div>
+
+<h2>Interactive RICE calculator</h2>
+
+<p>
+Prioritise initiatives using Reach, Impact,
+Confidence and Effort.
+</p>
+
+<div class="card">
+
+<p><strong>RICE Score = Reach × Impact × Confidence ÷ Effort</strong></p>
+
+<p class="note">
+Reach is measured per quarter. Confidence is a
+percentage. Effort is measured in person-months.
+</p>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+<th>Feature</th>
+<th>Reach</th>
+<th>Impact</th>
+<th>Confidence %</th>
+<th>Effort</th>
+<th>Score</th>
+</tr>
+</thead>
+
+<tbody id="riceTable"></tbody>
+
+</table>
+
+</div>
+
+<button onclick="calculateRICE()">Rank Backlog</button>
+
+<button class="secondary" onclick="resetRICE()">
+Reset
+</button>
+
+<h3>Prioritised backlog</h3>
+
+<div id="riceRanking"></div>
+
+<p class="note">
+RICE supports prioritisation but does not replace
+strategic judgement, regulatory obligations or
+dependency management.
+</p>
+
+</div>
+</section>
+
+<!-- TOOL 2: ROADMAP -->
+
+<section id="roadmap">
+
+<div class="label">02 / PRODUCT STRATEGY</div>
+
+<h2>Interactive product roadmap</h2>
+
+<p>
+Move initiatives between planning horizons based
+on business value, dependencies and readiness.
+</p>
+
+<div class="card">
+
+<div class="grid">
+
+<div>
+<label for="initiative">New initiative</label>
+<input id="initiative" maxlength="100"
+placeholder="e.g. Customer onboarding">
+</div>
+
+<div>
+<label for="objective">Strategic objective</label>
+<input id="objective" maxlength="150"
+placeholder="e.g. Improve activation">
+</div>
+
+<div>
+<label for="horizon">Planning horizon</label>
+<select id="horizon">
+<option>Now</option>
+<option>Next</option>
+<option>Later</option>
+</select>
+</div>
+
+</div>
+
+<button onclick="addInitiative()">Add Initiative</button>
+
+<div id="roadmapBoard" class="grid"
+style="margin-top:20px"></div>
+
+<p class="note">
+Now, Next and Later represent planning horizons,
+not guaranteed delivery dates. Changes are stored
+only for the current page session.
+</p>
+
+</div>
+</section>
+
+<!-- TOOL 3: ANALYTICS -->
+
+<section id="analytics">
+
+<div class="label">03 / PRODUCT PERFORMANCE</div>
+
+<h2>Interactive product analytics dashboard</h2>
+
+<p>
+Explore how product adoption and customer
+engagement influence commercial outcomes.
+</p>
+
+<div class="card">
+
+<label>
+Eligible users:
+<strong id="eligibleLabel">2000</strong>
+</label>
+
+<input type="range" id="eligible"
+min="100" max="10000" step="100" value="2000"
+oninput="updateAnalytics()">
+
+<label>
+Weekly adoption:
+<strong id="adoptionLabel">35%</strong>
+</label>
+
+<input type="range" id="adoption"
+min="0" max="100" value="35"
+oninput="updateAnalytics()">
+
+<label>
+Returning active users:
+<strong id="retentionLabel">60%</strong>
+</label>
+
+<input type="range" id="retention"
+min="0" max="100" value="60"
+oninput="updateAnalytics()">
+
+<label>
+Paid conversion among active users:
+<strong id="conversionLabel">10%</strong>
+</label>
+
+<input type="range" id="conversion"
+min="0" max="100" value="10"
+oninput="updateAnalytics()">
+
+<label>
+Positive customer feedback:
+<strong id="csatLabel">80%</strong>
+</label>
+
+<input type="range" id="csat"
+min="0" max="100" value="80"
+oninput="updateAnalytics()">
+
+<div class="grid">
+
+<div class="metric">
+Weekly Active Users
+<strong id="wau">700</strong>
+</div>
+
+<div class="metric">
+Returning Active Users
+<strong id="returning">420</strong>
+</div>
+
+<div class="metric">
+Estimated Paid Customers
+<strong id="paid">70</strong>
+</div>
+
+<div class="metric">
+Customer Satisfaction
+<strong id="satisfaction">80%</strong>
+</div>
+
+</div>
+
+<h3>Adoption funnel</h3>
+
+<div id="analyticsBars"></div>
+
+<h3>Product insight</h3>
+
+<div class="result" id="analyticsInsight"></div>
+
+<p class="note">
+Illustrative scenario modelling. Returning active
+users are a simplified engagement proxy, not a
+formal cohort retention calculation.
+</p>
+
+</div>
+</section>
+
+<!-- TOOL 4: BUDGET -->
+
+<section id="budget">
+
+<div class="label">04 / COMMERCIAL DECISION-MAKING</div>
+
+<h2>Product investment and budget simulator</h2>
+
+<p>
+You have a quarterly development budget.
+Select initiatives while balancing efficiency,
+customer value and mandatory compliance.
+</p>
+
+<div class="card">
+
+<label>
+Available quarterly budget:
+<strong id="budgetLabel">$500,000</strong>
+</label>
+
+<input type="range" id="budgetAmount"
+min="100000" max="1000000" step="50000"
+value="500000" oninput="updateBudget()">
+
+<div class="table-wrap">
+
+<table>
+
+<tr>
+<th>Select</th>
+<th>Initiative</th>
+<th>Investment</th>
+<th>Expected Outcome</th>
+</tr>
+
+<tr>
+<td><input type="checkbox" class="investment"
+data-cost="200000" data-hours="800"
+aria-label="Select workflow automation"
+onchange="updateBudget()" checked></td>
+<td>Workflow Automation</td>
+<td>$200,000</td>
+<td>800 hours saved/month</td>
+</tr>
+
+<tr>
+<td><input type="checkbox" class="investment"
+data-cost="150000" data-hours="100"
+aria-label="Select analytics dashboard"
+onchange="updateBudget()"></td>
+<td>Analytics Dashboard</td>
+<td>$150,000</td>
+<td>Improved decision-making</td>
+</tr>
+
+<tr>
+<td><input type="checkbox" class="investment"
+id="mandatoryCompliance"
+data-cost="300000" data-hours="0"
+aria-label="Select mandatory compliance uplift"
+onchange="updateBudget()" checked></td>
+<td>Compliance Uplift <span class="tag">Mandatory</span></td>
+<td>$300,000</td>
+<td>Meet regulatory deadline</td>
+</tr>
+
+<tr>
+<td><input type="checkbox" class="investment"
+data-cost="100000" data-hours="300"
+aria-label="Select AI ticket automation"
+onchange="updateBudget()"></td>
+<td>AI Ticket Automation</td>
+<td>$100,000</td>
+<td>300 hours saved/month</td>
+</tr>
+
+<tr>
+<td><input type="checkbox" class="investment"
+data-cost="180000" data-hours="250"
+aria-label="Select digital onboarding"
+onchange="updateBudget()"></td>
+<td>Digital Onboarding</td>
+<td>$180,000</td>
+<td>250 hours saved/month</td>
+</tr>
+
+</table>
+
+</div>
+
+<label for="hourlyCost">Estimated labour cost per hour (AUD)</label>
+
+<input type="number" id="hourlyCost"
+min="0" max="1000" value="65"
+oninput="updateBudget()">
+
+<div class="grid">
+
+<div class="metric">
+Allocated Budget
+<strong id="allocated"></strong>
+</div>
+
+<div class="metric">
+Remaining Budget
+<strong id="remaining"></strong>
+</div>
+
+<div class="metric">
+Monthly Hours Saved
+<strong id="savedHours"></strong>
+</div>
+
+<div class="metric">
+Annualised Labour Value
+<strong id="annualValue"></strong>
+</div>
+
+</div>
+
+<h3>Investment recommendation</h3>
+
+<div class="result" id="budgetDecision"></div>
+
+<p class="note">
+Estimated labour value is not guaranteed cash
+savings or profit. The model excludes operating
+costs, implementation ramp-up and other expenses.
+</p>
+
+</div>
+</section>
+
+<!-- TOOL 5: RELEASE -->
+
+<section id="release">
+
+<div class="label">05 / PRODUCT DELIVERY</div>
+
+<h2>Release readiness — Go/No-Go assessment</h2>
+
+<p>
+Assess a fictional enterprise software release
+against mandatory readiness criteria.
+</p>
+
+<div class="card">
+
+<div class="check-row">
+<input type="checkbox" id="gate1"
+class="gate" onchange="updateRelease()">
+<label for="gate1">Development completed</label>
+</div>
+
+<div class="check-row">
+<input type="checkbox" id="gate2"
+class="gate" onchange="updateRelease()">
+<label for="gate2">Critical and high-risk defects resolved</label>
+</div>
+
+<div class="check-row">
+<input type="checkbox" id="gate3"
+class="gate" onchange="updateRelease()">
+<label for="gate3">Mandatory QA and UAT completed</label>
+</div>
+
+<div class="check-row">
+<input type="checkbox" id="gate4"
+class="gate" onchange="updateRelease()">
+<label for="gate4">Security and compliance approval obtained</label>
+</div>
+
+<div class="check-row">
+<input type="checkbox" id="gate5"
+class="gate" onchange="updateRelease()">
+<label for="gate5">Operational training and SOPs approved</label>
+</div>
+
+<div class="check-row">
+<input type="checkbox" id="gate6"
+class="gate" onchange="updateRelease()">
+<label for="gate6">Production monitoring tested</label>
+</div>
+
+<div class="check-row">
+<input type="checkbox" id="gate7"
+class="gate" onchange="updateRelease()">
+<label for="gate7">Rollback and fallback procedures tested</label>
+</div>
+
+<div class="check-row">
+<input type="checkbox" id="gate8"
+class="gate" onchange="updateRelease()">
+<label for="gate8">Business owner approval obtained</label>
+</div>
+
+<div class="check-row">
+<input type="checkbox" id="gate9"
+class="gate" onchange="updateRelease()">
+<label for="gate9">Production support and hypercare ready</label>
+</div>
+
+<h3>Release readiness score</h3>
+
+<div class="metric">
+<strong id="releaseScore">0%</strong>
+<div class="bar">
+<div class="bar-fill" id="releaseBar"
+style="width:0%"></div>
+</div>
+</div>
+
+<label for="releaseDays">Days until planned release</label>
+
+<select id="releaseDays" onchange="updateRelease()">
+<option value="0">Release today</option>
+<option value="1">1 day</option>
+<option value="3" selected>3 days</option>
+<option value="7">7 days</option>
+<option value="14">14 days</option>
+</select>
+
+<div class="result" id="releaseDecision"></div>
+
+<button class="secondary" onclick="resetRelease()">
+Reset Assessment
+</button>
+
+<p class="note">
+All nine gates are mandatory in this illustrative
+scenario. A readiness score alone does not
+authorise production deployment.
+</p>
+
+</div>
+</section>
+
+<!-- TOOL 6: AI AGENT -->
+
+<section id="agent">
+
+<div class="label">06 / AI AND AUTOMATION</div>
+
+<h2>Payments Operations AI Agent Playground</h2>
+
+<p>
+Simulate how an enterprise agent could classify
+payment exceptions and generate incident tickets
+using predefined business rules.
+</p>
+
+<div class="card">
+
+<div class="grid">
+
+<div>
+<label for="paymentType">Payment type</label>
+<select id="paymentType">
+<option>RTGS</option>
+<option>NPP</option>
+<option>SWIFT</option>
+<option>Direct Entry</option>
+<option>BPAY</option>
+</select>
+</div>
+
+<div>
+<label for="paymentAmount">Payment amount (AUD)</label>
+<input type="number" id="paymentAmount"
+min="0" value="250000">
+</div>
+
+<div>
+<label for="paymentStatus">Payment status</label>
+<select id="paymentStatus">
+<option>Failed</option>
+<option>Rejected</option>
+<option>Pending</option>
+<option>Completed</option>
+</select>
+</div>
+
+<div>
+<label for="paymentAge">Exception age (minutes)</label>
+<input type="number" id="paymentAge"
+min="0" value="35">
+</div>
+
+<div>
+<label for="exceptionReason">Exception reason</label>
+<select id="exceptionReason">
+<option>Settlement timeout</option>
+<option>Invalid account</option>
+<option>Connectivity error</option>
+<option>Processing delay</option>
+<option>Suspected duplicate settlement</option>
+<option>Confirmed duplicate settlement</option>
+<option>Confirmed material security incident</option>
+<option>None</option>
+</select>
+</div>
+
+</div>
+
+<button onclick="analysePayment()">
+Run Agent Simulation
+</button>
+
+<div class="result" id="agentOutput">
+Select payment details and run the simulation.
+</div>
+
+<button class="secondary" onclick="copyTicket()">
+Copy Incident Draft
+</button>
+
+<p id="copyStatus" class="note"></p>
+
+<h3>Agent guardrails</h3>
+
+<span class="tag">Human approval</span>
+<span class="tag">Rule-based classification</span>
+<span class="tag">No autonomous payments</span>
+<span class="tag">Auditability</span>
+<span class="tag">Exception escalation</span>
+
+<p class="note">
+This is a deterministic JavaScript simulation,
+not a connected AI model or production banking
+system. It cannot access accounts, execute
+payments or create actual incident tickets.
+</p>
+
+</div>
+</section>
+
+<!-- TOOL 7: AI GOVERNANCE -->
+
+<section id="governance">
+
+<div class="label">07 / RESPONSIBLE AI</div>
+
+<h2>AI risk and governance assessment</h2>
+
+<p>
+Evaluate a proposed AI use case and identify
+appropriate safeguards before implementation.
+</p>
+
+<div class="card">
+
+<label for="aiUseCase">Proposed AI use case</label>
+
+<select id="aiUseCase">
+<option>Internal knowledge assistant</option>
+<option>Customer-facing chatbot</option>
+<option>AI voice receptionist</option>
+<option>Payment exception assistant</option>
+<option>Automated financial decision-making</option>
+</select>
+
+<div class="grid">
+
+<div>
+<label for="dataRisk">Data sensitivity</label>
+<select id="dataRisk">
+<option value="1">Public information</option>
+<option value="2">Internal business information</option>
+<option value="3">Personal information</option>
+<option value="4">Highly sensitive information</option>
+</select>
+</div>
+
+<div>
+<label for="autonomyRisk">Agent autonomy</label>
+<select id="autonomyRisk">
+<option value="1">Read-only assistance</option>
+<option value="2">Draft recommendations</option>
+<option value="3">Execute approved actions</option>
+<option value="4">Autonomous high-impact decisions</option>
+</select>
+</div>
+
+<div>
+<label for="impactRisk">Potential customer impact</label>
+<select id="impactRisk">
+<option value="1">Minimal</option>
+<option value="2">Moderate</option>
+<option value="3">Significant</option>
+<option value="4">Severe</option>
+</select>
+</div>
+
+<div>
+<label for="oversightRisk">Human oversight</label>
+<select id="oversightRisk">
+<option value="1">Mandatory approval</option>
+<option value="2">Regular human review</option>
+<option value="3">Limited monitoring</option>
+<option value="4">No human oversight</option>
+</select>
+</div>
+
+</div>
+
+<button onclick="assessAI()">Assess AI Risk</button>
+
+<div id="governanceResult" class="result">
+Select the AI characteristics to assess risk.
+</div>
+
+<p class="note">
+This is an illustrative risk-scoring framework,
+not a formal regulatory, legal or compliance
+assessment.
+</p>
+
+</div>
+</section>
+
+<!-- TOOL 8: DISCOVERY -->
+
+<section id="discovery">
+
+<div class="label">08 / PRODUCT DISCOVERY</div>
+
+<h2>Product discovery and hypothesis builder</h2>
+
+<p>
+Turn a customer problem into a structured
+product hypothesis and validation plan.
+</p>
+
+<div class="card">
+
+<label for="persona">Target customer or persona</label>
+<input id="persona"
+placeholder="e.g. Small business owner"
+maxlength="200">
+
+<label for="problem">Customer problem</label>
+<textarea id="problem" rows="3"
+placeholder="e.g. Missed customer calls result in lost leads"></textarea>
+
+<label for="solution">Proposed solution</label>
+<textarea id="solution" rows="3"
+placeholder="e.g. AI receptionist that answers routine enquiries"></textarea>
+
+<label for="outcome">Expected customer outcome</label>
+<input id="outcome"
+placeholder="e.g. Capture more qualified customer leads">
+
+<label for="successMetric">Primary success metric</label>
+<input id="successMetric"
+placeholder="e.g. Reduce missed enquiries by 30%">
+
+<label for="researchMethod">Validation method</label>
+
+<select id="researchMethod">
+<option>Customer interviews</option>
+<option>Usability testing</option>
+<option>Prototype testing</option>
+<option>A/B experiment</option>
+<option>Customer survey</option>
+<option>Limited pilot release</option>
+</select>
+
+<button onclick="buildHypothesis()">
+Generate Discovery Plan
+</button>
+
+<div id="discoveryOutput" class="result">
+Complete the fields to generate your product
+discovery plan.
+</div>
+
+<button class="secondary" onclick="copyDiscovery()">
+Copy Discovery Plan
+</button>
+
+<p id="discoveryCopyStatus" class="note"></p>
+
+</div>
+</section>
+
+<section>
+
+<div class="label">PRODUCT MANAGEMENT CAPABILITIES</div>
+
+<h2>Skills demonstrated</h2>
+
+<span class="tag">Product Strategy</span>
+<span class="tag">Product Discovery</span>
+<span class="tag">Customer Research</span>
+<span class="tag">RICE Prioritisation</span>
+<span class="tag">Roadmap Management</span>
+<span class="tag">Commercial Strategy</span>
+<span class="tag">Product Analytics</span>
+<span class="tag">Budget Management</span>
+<span class="tag">Release Readiness</span>
+<span class="tag">AI Product Management</span>
+<span class="tag">Responsible AI</span>
+<span class="tag">FinTech</span>
+<span class="tag">Enterprise Automation</span>
+<span class="tag">Risk Management</span>
+
+<p>
+<a class="btn" href="index.html">Back to Portfolio</a>
+</p>
+
+</section>
+
+<footer>
+
+<p>Danish Khan | Product Management Portfolio</p>
+
+<p>All toolkit scenarios are fictional and
+independently created for demonstration purposes.</p>
+
+<a href="https://www.linkedin.com/in/danish-khan-6b1b1062/"
+target="_blank" rel="noopener noreferrer">
+Connect on LinkedIn
+</a>
+
+</footer>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const money = value =>
+  new Intl.NumberFormat("en-AU", {
+    style: "currency",
+    currency: "AUD",
+    maximumFractionDigits: 0
+  }).format(value);
+
+const number = value =>
+  Number(value).toLocaleString("en-AU", {
+    maximumFractionDigits: 1
+  });
+
+function numericValue(id, min = 0, max = Infinity) {
+  const value = Number($(id).value);
+  return Math.min(max, Math.max(min,
+    Number.isFinite(value) ? value : min));
+}
+
+/* RICE CALCULATOR */
+
+const defaultFeatures = [
+  ["Customer data automation",800,3,90,4],
+  ["AI ticket classification",500,2,80,2],
+  ["Customer analytics",300,2,70,3],
+  ["Self-service onboarding",600,3,80,5],
+  ["Automated notifications",1000,1,90,2]
+];
+
+function resetRICE() {
+
+  $("riceTable").innerHTML = defaultFeatures.map((f,i) => `
+    <tr>
+      <td>${f[0]}</td>
+      <td><input type="number" min="0"
+      id="reach${i}" value="${f[1]}"
+      aria-label="Reach for ${f[0]}"
+      oninput="calculateRICE()"></td>
+
+      <td>
+      <select id="impact${i}"
+      aria-label="Impact for ${f[0]}"
+      onchange="calculateRICE()">
+      ${[0.25,0.5,1,2,3].map(v =>
+        `<option value="${v}" ${v===f[2]?"selected":""}>
+        ${v}</option>`).join("")}
+      </select>
+      </td>
+
+      <td><input type="number" min="0" max="100"
+      id="confidence${i}" value="${f[3]}"
+      aria-label="Confidence for ${f[0]}"
+      oninput="calculateRICE()"></td>
+
+      <td><input type="number" min="0.25" step="0.25"
+      id="effort${i}" value="${f[4]}"
+      aria-label="Effort for ${f[0]}"
+      oninput="calculateRICE()"></td>
+
+      <td id="score${i}"></td>
+    </tr>
+  `).join("");
+
+  calculateRICE();
+}
+
+function calculateRICE() {
+
+  const ranked = defaultFeatures.map((f,i) => {
+
+    const reach = numericValue("reach"+i);
+    const impact = numericValue("impact"+i);
+    const confidence = numericValue("confidence"+i,0,100);
+    const effort = numericValue("effort"+i,0.25);
+
+    const score =
+      reach * impact * (confidence/100) / effort;
+
+    $("score"+i).textContent = number(score);
+
+    return {name:f[0],score:score};
+
+  }).sort((a,b) => b.score-a.score);
+
+  const highest = Math.max(1,ranked[0].score);
+
+  $("riceRanking").innerHTML = ranked.map((f,i) => `
+    <strong>${i+1}. ${f.name} — ${number(f.score)}</strong>
+    <div class="bar">
+      <div class="bar-fill"
+      style="width:${f.score/highest*100}%"></div>
+    </div>
+  `).join("");
+}
+
+/* PRODUCT ROADMAP */
+
+let roadmap = [
+  {name:"Customer discovery",
+   objective:"Validate customer problems",
+   horizon:"Now"},
+
+  {name:"Core MVP development",
+   objective:"Deliver essential customer value",
+   horizon:"Now"},
+
+  {name:"Workflow automation",
+   objective:"Reduce manual processing",
+   horizon:"Next"},
+
+  {name:"Analytics dashboard",
+   objective:"Measure adoption and outcomes",
+   horizon:"Next"},
+
+  {name:"Advanced AI capabilities",
+   objective:"Expand product intelligence",
+   horizon:"Later"},
+
+  {name:"New market expansion",
+   objective:"Increase addressable market",
+   horizon:"Later"}
+];
+
+function renderRoadmap() {
+
+  const board = $("roadmapBoard");
+  board.textContent = "";
+
+  ["Now","Next","Later"].forEach(horizon => {
+
+    const column = document.createElement("div");
+    column.className = "roadmap-column";
+
+    const title = document.createElement("h3");
+    title.textContent = horizon;
+    column.appendChild(title);
+
+    roadmap.forEach((item,index) => {
+
+      if(item.horizon !== horizon) return;
+
+      const card = document.createElement("div");
+      card.className = "roadmap-item";
+
+      const name = document.createElement("strong");
+      name.textContent = item.name;
+
+      const objective = document.createElement("p");
+      objective.textContent = item.objective;
+
+      const select = document.createElement("select");
+      select.setAttribute("aria-label",
+        "Planning horizon for " + item.name);
+
+      ["Now","Next","Later"].forEach(value => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        option.selected = item.horizon === value;
+        select.appendChild(option);
+      });
+
+      select.onchange = () => {
+        roadmap[index].horizon = select.value;
+        renderRoadmap();
+      };
+
+      const remove = document.createElement("button");
+      remove.textContent = "Remove";
+      remove.className = "secondary";
+
+      remove.onclick = () => {
+        roadmap.splice(index,1);
+        renderRoadmap();
+      };
+
+      card.append(name,objective,select,remove);
+      column.appendChild(card);
+
+    });
+
+    board.appendChild(column);
+
+  });
+}
+
+function addInitiative() {
+
+  const name = $("initiative").value.trim();
+  const objective = $("objective").value.trim();
+
+  if(!name || !objective) {
+    alert("Enter an initiative and strategic objective.");
+    return;
+  }
+
+  roadmap.push({
+    name:name,
+    objective:objective,
+    horizon:$("horizon").value
+  });
+
+  $("initiative").value = "";
+  $("objective").value = "";
+
+  renderRoadmap();
+}
+
+/* PRODUCT ANALYTICS */
+
+function updateAnalytics() {
+
+  const eligible = numericValue("eligible");
+  const adoption = numericValue("adoption",0,100);
+  const retention = numericValue("retention",0,100);
+  const conversion = numericValue("conversion",0,100);
+  const csat = numericValue("csat",0,100);
+
+  const active = Math.round(eligible*adoption/100);
+  const returning = Math.round(active*retention/100);
+  const paid = Math.round(active*conversion/100);
+
+  $("eligibleLabel").textContent = number(eligible);
+  $("adoptionLabel").textContent = adoption+"%";
+  $("retentionLabel").textContent = retention+"%";
+  $("conversionLabel").textContent = conversion+"%";
+  $("csatLabel").textContent = csat+"%";
+
+  $("wau").textContent = number(active);
+  $("returning").textContent = number(returning);
+  $("paid").textContent = number(paid);
+  $("satisfaction").textContent = csat+"%";
+
+  $("analyticsBars").innerHTML = [
+    ["Eligible users",eligible],
+    ["Weekly active users",active],
+    ["Returning active users",returning],
+    ["Paid customers",paid]
+  ].map(item => `
+    <strong>${item[0]} — ${number(item[1])}</strong>
+    <div class="bar">
+      <div class="bar-fill"
+      style="width:${item[1]/Math.max(1,eligible)*100}%">
+      </div>
+    </div>
+  `).join("");
+
+  let insights = [];
+
+  if(adoption < 30)
+    insights.push("Low adoption: investigate awareness, onboarding and accessibility.");
+
+  if(retention < 40)
+    insights.push("Low returning usage: investigate product value and usability.");
+
+  if(conversion < 10)
+    insights.push("Low paid conversion: validate pricing, positioning and customer willingness to pay.");
+
+  if(csat < 70)
+    insights.push("Customer satisfaction requires investigation. Conduct user interviews and review feedback.");
+
+  if(!insights.length)
+    insights.push("Illustrative indicators are above the selected thresholds. Continue monitoring and validate against customer research.");
+
+  $("analyticsInsight").textContent = insights.join("\n\n");
+}
+
+/* BUDGET SIMULATOR */
+
+function updateBudget() {
+
+  const budget = numericValue("budgetAmount");
+  const hourlyCost = numericValue("hourlyCost",0,1000);
+
+  let allocated = 0;
+  let hours = 0;
+
+  document.querySelectorAll(".investment:checked")
+  .forEach(item => {
+    allocated += Number(item.dataset.cost);
+    hours += Number(item.dataset.hours);
+  });
+
+  const remaining = budget-allocated;
+
+  $("budgetLabel").textContent = money(budget);
+  $("allocated").textContent = money(allocated);
+  $("remaining").textContent = money(remaining);
+  $("savedHours").textContent = number(hours);
+  $("annualValue").textContent = money(hours*hourlyCost*12);
+
+  const result = $("budgetDecision");
+  result.className = "result";
+
+  if(remaining < 0) {
+
+    result.classList.add("danger");
+    result.textContent =
+      "OVER BUDGET\n\nReduce scope or obtain approved additional funding. Protect mandatory compliance investment.";
+
+  } else if(!$("mandatoryCompliance").checked) {
+
+    result.classList.add("danger");
+    result.textContent =
+      "COMPLIANCE RISK\n\nMandatory regulatory work has not been funded. Reprioritise the portfolio before committing to discretionary initiatives.";
+
+  } else {
+
+    result.classList.add("success");
+    result.textContent =
+      "BUDGET FEASIBLE\n\nMandatory compliance is funded and the selected initiatives fit within budget. Validate delivery capacity, dependencies and benefits before approval.";
+
+  }
+}
+
+/* RELEASE READINESS */
+
+function updateRelease() {
+
+  const gates = [...document.querySelectorAll(".gate")];
+  const completed = gates.filter(g=>g.checked).length;
+  const score = Math.round(completed/gates.length*100);
+  const days = numericValue("releaseDays");
+
+  $("releaseScore").textContent = score+"%";
+  $("releaseBar").style.width = score+"%";
+
+  const outstanding = gates.filter(g=>!g.checked)
+    .map(g=>document.querySelector(
+      'label[for="'+g.id+'"]').textContent);
+
+  const result = $("releaseDecision");
+  result.className = "result";
+
+  if(completed === gates.length) {
+
+    result.classList.add("success");
+    result.textContent =
+      "GO — RECOMMENDED\n\nAll simulated mandatory readiness gates are satisfied. Proceed subject to formal release authority approval.";
+
+  } else if(days > 0) {
+
+    result.classList.add("warning");
+    result.textContent =
+      "CONDITIONAL GO-LIVE PLAN — NOT YET APPROVED\n\nClose and verify all outstanding gates before deployment. Delay if any mandatory gate remains open.\n\nOutstanding:\n• "
+      + outstanding.join("\n• ");
+
+  } else {
+
+    result.classList.add("danger");
+    result.textContent =
+      "NO-GO\n\nMandatory release gates remain outstanding. Do not deploy.\n\nOutstanding:\n• "
+      + outstanding.join("\n• ");
+
+  }
+}
+
+function resetRelease() {
+
+  document.querySelectorAll(".gate")
+    .forEach(g=>g.checked=false);
+
+  $("releaseDays").value = "3";
+
+  updateRelease();
+}
+
+/* PAYMENTS AGENT SIMULATION */
+
+function analysePayment() {
+
+  const type = $("paymentType").value;
+  const amount = numericValue("paymentAmount");
+  const status = $("paymentStatus").value;
+  const age = numericValue("paymentAge");
+  const reason = $("exceptionReason").value;
+
+  let priority = "NORMAL";
+  let action = "No exception action required.";
+  let ambiguity = "";
+
+  if(reason === "Confirmed duplicate settlement" ||
+     reason === "Confirmed material security incident") {
+
+    priority = "CRITICAL";
+    action = "Immediately escalate to authorised incident management and relevant control teams. Do not execute financial actions.";
+
+  } else if(reason === "Suspected duplicate settlement") {
+
+    priority = "HIGH";
+    action = "Escalate for human investigation and verify settlement records.";
+    ambiguity = "Duplicate settlement is suspected but not confirmed.";
+
+  } else if(status === "Completed" && reason !== "None") {
+
+    priority = "REVIEW REQUIRED";
+    action = "Request human validation of the inconsistent payment status.";
+    ambiguity = "Completed payment contains an exception reason.";
+
+  } else if((type === "RTGS" &&
+             status === "Failed" &&
+             amount >= 100000) ||
+            (status !== "Completed" && age > 120)) {
+
+    priority = "HIGH";
+    action = "Escalate to payments operations for investigation and resolution.";
+
+  } else if(status === "Failed" || status === "Rejected") {
+
+    priority = "MEDIUM";
+    action = "Create a draft exception ticket for operational review.";
+
+  } else if(status === "Pending") {
+
+    priority = "LOW";
+    action = "Monitor payment status and reassess if the exception exceeds the threshold.";
+
+  }
+
+  if(status !== "Completed" && reason === "None") {
+    ambiguity += " Exception reason is missing. Human investigation is required.";
+  }
+
+  const heading = priority === "NORMAL"
+    ? "PAYMENT ASSESSMENT"
+    : "DRAFT INCIDENT TICKET";
+
+  const output =
+    heading + "\n\n" +
+    "Priority: " + priority + "\n" +
+    "Payment type: " + type + "\n" +
+    "Amount: " + money(amount) + "\n" +
+    "Status: " + status + "\n" +
+    "Exception age: " + age + " minutes\n" +
+    "Exception reason: " + reason + "\n\n" +
+    "Recommended action:\n" + action + "\n\n" +
+    "Ambiguity:\n" + (ambiguity || "None identified by these rules.") + "\n\n" +
+    "Control: Human review required before any operational action.\n\n" +
+    "Simulation only — no external action taken.";
+
+  const result = $("agentOutput");
+  result.textContent = output;
+  result.className = "result";
+
+  if(priority === "CRITICAL" || priority === "HIGH")
+    result.classList.add("danger");
+
+  else if(priority === "MEDIUM" ||
+          priority === "REVIEW REQUIRED")
+    result.classList.add("warning");
+
+  else
+    result.classList.add("success");
+
+  $("copyStatus").textContent = "";
+}
+
+async function copyTicket() {
+
+  try {
+    await navigator.clipboard.writeText(
+      $("agentOutput").textContent
+    );
+
+    $("copyStatus").textContent = "Assessment copied.";
+
+  } catch {
+    $("copyStatus").textContent =
+      "Clipboard unavailable. Select and copy the assessment manually.";
+  }
+}
+
+/* AI GOVERNANCE */
+
+function assessAI() {
+
+  const data = numericValue("dataRisk",1,4);
+  const autonomy = numericValue("autonomyRisk",1,4);
+  const impact = numericValue("impactRisk",1,4);
+  const oversight = numericValue("oversightRisk",1,4);
+
+  const score = data+autonomy+impact+oversight;
+
+  let risk = "LOW";
+
+  if(score >= 13) risk = "HIGH";
+  else if(score >= 8) risk = "MEDIUM";
+
+  if(autonomy === 4 ||
+     (impact >= 3 && oversight >= 3) ||
+     (data === 4 && oversight >= 3)) {
+    risk = "HIGH";
+  }
+
+  if($("aiUseCase").value ===
+     "Automated financial decision-making") {
+    risk = "HIGH";
+  }
+
+  const controls = [
+    "Document the intended use and prohibited actions.",
+    "Use approved data sources and test output accuracy.",
+    "Implement access controls, audit logs and monitoring.",
+    "Define ownership, escalation and incident procedures."
+  ];
+
+  if(data >= 3)
+    controls.push("Complete privacy assessment, data minimisation and retention review.");
+
+  if(autonomy >= 3)
+    controls.push("Restrict tool permissions and require approval for consequential actions.");
+
+  if(impact >= 3)
+    controls.push("Conduct customer impact, fairness and failure-mode assessments.");
+
+  if(oversight >= 3)
+    controls.push("Strengthen human oversight before deployment.");
+
+  if(risk === "HIGH")
+    controls.push("Require formal risk, security, compliance and accountable business-owner review.");
+
+  const result = $("governanceResult");
+  result.className = "result";
+
+  result.classList.add(
+    risk === "HIGH" ? "danger" :
+    risk === "MEDIUM" ? "warning" : "success"
+  );
+
+  result.textContent =
+    "AI RISK ASSESSMENT\n\n" +
+    "Use case: " + $("aiUseCase").value + "\n" +
+    "Risk score: " + score + "/16\n" +
+    "Risk classification: " + risk + "\n\n" +
+    "Required safeguards:\n• " +
+    controls.join("\n• ") + "\n\n" +
+    "Decision: " +
+    (risk === "HIGH"
+      ? "Do not deploy until risks are formally assessed and mitigated."
+      : "Continue controlled discovery and validation. Obtain appropriate approval before deployment.");
+
+}
+
+/* PRODUCT DISCOVERY */
+
+function buildHypothesis() {
+
+  const persona = $("persona").value.trim();
+  const problem = $("problem").value.trim();
+  const solution = $("solution").value.trim();
+  const outcome = $("outcome").value.trim();
+  const metric = $("successMetric").value.trim();
+  const method = $("researchMethod").value;
+
+  if(!persona || !problem || !solution ||
+     !outcome || !metric) {
+
+    $("discoveryOutput").textContent =
+      "Please complete all discovery fields.";
+
+    return;
+  }
+
+  $("discoveryOutput").textContent =
+
+    "PRODUCT DISCOVERY PLAN\n\n" +
+
+    "1. TARGET CUSTOMER\n" +
+    persona + "\n\n" +
+
+    "2. PROBLEM STATEMENT\n" +
+    problem + "\n\n" +
+
+    "3. PROPOSED SOLUTION\n" +
+    solution + "\n\n" +
+
+    "4. PRODUCT HYPOTHESIS\n" +
+    "We believe that providing " + solution +
+    " to " + persona +
+    " will address the identified problem and achieve: " +
+    outcome + ".\n\n" +
+
+    "5. SUCCESS CRITERIA\n" +
+    metric + "\n\n" +
+
+    "6. VALIDATION METHOD\n" +
+    method + "\n\n" +
+
+    "7. RESEARCH QUESTIONS\n" +
+    "• How frequently does the customer experience this problem?\n" +
+    "• How is the problem currently addressed?\n" +
+    "• What is the cost or impact of the existing process?\n" +
+    "• Would the proposed solution improve the customer experience?\n" +
+    "• What barriers could prevent adoption?\n\n" +
+
+    "8. NEXT STEPS\n" +
+    "• Validate the problem with representative customers.\n" +
+    "• Establish a baseline and measurable success criteria.\n" +
+    "• Build a low-fidelity prototype.\n" +
+    "• Test usability and customer value.\n" +
+    "• Evaluate feasibility and commercial viability.\n" +
+    "• Prioritise MVP features based on evidence.\n\n" +
+
+    "9. PRODUCT DECISION\n" +
+    "Proceed, iterate or stop based on validation evidence rather than assumptions.";
+
+  $("discoveryCopyStatus").textContent = "";
+}
+
+async function copyDiscovery() {
+
+  try {
+    await navigator.clipboard.writeText(
+      $("discoveryOutput").textContent
+    );
+
+    $("discoveryCopyStatus").textContent =
+      "Discovery plan copied.";
+
+  } catch {
+    $("discoveryCopyStatus").textContent =
+      "Clipboard unavailable. Select and copy the plan manually.";
+  }
+}
+
+/* INITIALISE ALL TOOLS */
+
+resetRICE();
+renderRoadmap();
+updateAnalytics();
+updateBudget();
+updateRelease();
+
+</script>
+
+</body>
+</html>
