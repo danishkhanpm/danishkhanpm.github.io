@@ -4,234 +4,197 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Wattle AI product management case study covering omnichannel AI reception, product strategy, SaaS pricing, customer experience and responsible AI.">
 <title>Wattle AI | Product Management Case Study</title>
 
 <style>
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
 body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont,
-  "Segoe UI", Arial, sans-serif;
-  background: #f8fafc;
-  color: #1e293b;
-  line-height: 1.7;
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  background:#f8fafc;
+  color:#1e293b;
+  line-height:1.7;
 }
 nav {
-  background: #0b1220;
-  padding: 20px 8%;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
+  background:#0b1220;
+  padding:20px 7%;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
 }
-nav a {
-  color: #cbd5e1;
-  text-decoration: none;
-}
+nav a { color:#cbd5e1;text-decoration:none; }
 .hero {
-  background: linear-gradient(135deg,#0b1220,#172b4d);
-  color: white;
-  padding: 70px 8%;
+  background:linear-gradient(135deg,#0b1220,#172b4d);
+  color:white;
+  padding:75px 8%;
 }
-.hero h1 {
-  font-size: clamp(40px,7vw,70px);
-  margin: 10px 0;
+.hero h1 { font-size:clamp(40px,7vw,70px);margin:12px 0; }
+.hero h2 { color:#dbeafe;font-weight:500;max-width:850px; }
+.hero p { color:#cbd5e1;max-width:850px; }
+.eyebrow,.label {
+  color:#60a5fa;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
 }
-.hero h2 {
-  color: #e2e8f0;
-  font-weight: 500;
-  max-width: 800px;
-}
-.eyebrow {
-  color: #60a5fa;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-section {
-  max-width: 1200px;
-  margin: auto;
-  padding: 35px 6%;
-}
-h2 { font-size: 28px; }
-h3 { color: #0f172a; }
-.label {
-  color: #2563eb;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
+section { max-width:1200px;margin:auto;padding:35px 6%; }
+h2 { font-size:29px;line-height:1.3; }
+h3 { color:#0f172a; }
 .grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
-  gap: 20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;
 }
 .card {
-  background: white;
-  padding: 25px;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  box-shadow: 0 5px 15px #00000008;
+  background:white;
+  padding:24px;
+  border:1px solid #e2e8f0;
+  border-radius:14px;
+  box-shadow:0 5px 15px #00000008;
 }
 .tag {
-  display: inline-block;
-  background: #eff6ff;
-  color: #2563eb;
-  border-radius: 20px;
-  padding: 6px 12px;
-  font-size: 12px;
-  margin: 4px;
+  display:inline-block;
+  background:#eff6ff;
+  color:#2563eb;
+  border-radius:20px;
+  padding:5px 11px;
+  font-size:12px;
+  margin:4px;
 }
-.btn, button {
-  display: inline-block;
-  background: #2563eb;
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  margin: 5px 0;
+.btn,button {
+  display:inline-block;
+  background:#2563eb;
+  color:white;
+  border:0;
+  padding:12px 19px;
+  border-radius:8px;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  text-decoration:none;
+  margin:5px 0;
 }
-button:hover, .btn:hover {
-  background: #1d4ed8;
+button:hover,.btn:hover { background:#1d4ed8; }
+.secondary { background:#475569; }
+input,select {
+  width:100%;
+  padding:11px;
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  font:inherit;
+  margin:7px 0 15px;
+  background:white;
 }
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-.note {
-  font-size: 13px;
-  color: #64748b;
-}
-.flow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.step {
-  flex: 1;
-  min-width: 150px;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  padding: 20px;
-  text-align: center;
-  border-radius: 10px;
-}
-.demo {
-  max-width: 650px;
-  margin: auto;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 18px;
-  overflow: hidden;
-}
-.demo-header {
-  background: #0f172a;
-  color: white;
-  padding: 22px;
-}
-.demo-body { padding: 22px; }
-.chat {
-  min-height: 180px;
-  max-height: 420px;
-  overflow-y: auto;
-  background: #f1f5f9;
-  border-radius: 12px;
-  padding: 15px;
-  margin: 15px 0;
-}
-.message {
-  padding: 12px 16px;
-  margin: 10px 0;
-  border-radius: 12px;
-  max-width: 90%;
-}
-.agent {
-  background: white;
-  border: 1px solid #e2e8f0;
-}
-.customer {
-  background: #dbeafe;
-  margin-left: auto;
-}
-input, select {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font: inherit;
-  margin: 8px 0 15px;
-}
-input[type="range"] {
-  padding: 0;
-  accent-color: #2563eb;
-}
+input[type=range] { padding:0;accent-color:#2563eb; }
+input[type=checkbox] { width:auto; }
+label { font-weight:600;font-size:14px; }
 .metric {
-  background: #eff6ff;
-  border-radius: 12px;
-  padding: 20px;
+  background:#eff6ff;
+  border-radius:12px;
+  padding:19px;
 }
 .metric strong {
-  display: block;
-  color: #2563eb;
-  font-size: 30px;
+  display:block;
+  color:#2563eb;
+  font-size:28px;
+  overflow-wrap:anywhere;
 }
-.table-wrap { overflow-x: auto; }
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: white;
+.note { font-size:13px;color:#64748b; }
+.flow {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
 }
-th, td {
-  padding: 14px;
-  border-bottom: 1px solid #e2e8f0;
-  text-align: left;
+.step {
+  flex:1;
+  min-width:140px;
+  background:#eff6ff;
+  border:1px solid #bfdbfe;
+  padding:18px;
+  text-align:center;
+  border-radius:10px;
 }
-th {
-  background: #0f172a;
-  color: white;
+.demo {
+  max-width:700px;
+  margin:auto;
+  background:white;
+  border:1px solid #e2e8f0;
+  border-radius:16px;
+  overflow:hidden;
 }
+.demo-header {
+  background:#0f172a;
+  color:white;
+  padding:20px;
+}
+.demo-body { padding:22px; }
+.chat {
+  min-height:180px;
+  max-height:400px;
+  overflow-y:auto;
+  background:#f1f5f9;
+  border-radius:12px;
+  padding:15px;
+  margin:15px 0;
+}
+.message {
+  padding:12px 15px;
+  margin:10px 0;
+  border-radius:12px;
+  max-width:90%;
+}
+.agent { background:white;border:1px solid #e2e8f0; }
+.customer { background:#dbeafe;margin-left:auto; }
+.table-wrap { overflow-x:auto; }
+table { width:100%;border-collapse:collapse;background:white; }
+th,td {
+  padding:13px;
+  border-bottom:1px solid #e2e8f0;
+  text-align:left;
+  vertical-align:top;
+}
+th { background:#0f172a;color:white; }
 .roadmap {
-  border-left: 4px solid #2563eb;
-  padding-left: 25px;
+  border-left:4px solid #2563eb;
+  padding-left:22px;
 }
 .phase {
-  background: white;
-  padding: 20px;
-  margin-bottom: 20px;
-  border-radius: 10px;
-  border: 1px solid #e2e8f0;
+  background:white;
+  padding:20px;
+  margin-bottom:18px;
+  border-radius:10px;
+  border:1px solid #e2e8f0;
 }
-details {
-  padding: 15px;
-  border-bottom: 1px solid #e2e8f0;
-}
-summary {
-  cursor: pointer;
-  color: #2563eb;
-  font-weight: 600;
-}
+details { padding:15px;border-bottom:1px solid #e2e8f0; }
+summary { cursor:pointer;color:#2563eb;font-weight:600; }
 .bar {
-  background: #e2e8f0;
-  height: 10px;
-  border-radius: 10px;
-  overflow: hidden;
+  background:#e2e8f0;
+  height:11px;
+  border-radius:10px;
+  overflow:hidden;
 }
-.bar-fill {
-  height: 100%;
-  background: #2563eb;
+.bar-fill { height:100%;background:#2563eb; }
+.result {
+  background:#eff6ff;
+  padding:18px;
+  border-radius:10px;
+  margin-top:15px;
 }
 footer {
-  background: #0b1220;
-  color: #cbd5e1;
-  padding: 30px;
-  text-align: center;
+  background:#0b1220;
+  color:#cbd5e1;
+  padding:30px;
+  text-align:center;
 }
-footer a { color: #60a5fa; }
+footer a { color:#60a5fa; }
+@media(max-width:600px) {
+  .hero { padding:48px 6%; }
+  section { padding:28px 4%; }
+  .card { padding:17px; }
+}
 </style>
 </head>
 
@@ -239,292 +202,328 @@ footer a { color: #60a5fa; }
 
 <nav>
 <a href="index.html"><strong>DK. Portfolio</strong></a>
+<a href="#overview">Overview</a>
+<a href="#features">Features</a>
 <a href="#demo">AI Demo</a>
-<a href="#roadmap">Roadmap</a>
-<a href="#analytics">Analytics</a>
-<a href="#revenue">Business Model</a>
+<a href="#pricing">Pricing</a>
+<a href="#strategy">Strategy</a>
 </nav>
 
 <header class="hero">
-<div class="eyebrow">AGENTIC AI | VOICE AI | SAAS</div>
-
+<div class="eyebrow">PRODUCT MANAGEMENT | OMNICHANNEL AI | SAAS</div>
 <h1>Wattle AI</h1>
-
-<h2>AI Voice Agents For Tradies &amp; Businesses</h2>
-
-<p>Turning missed calls into business opportunities
-through intelligent conversational automation.</p>
-
-<p>Conversational AI | Business Automation |
-Customer Experience | Australian SMBs</p>
-
-<a class="btn" href="#demo">
-Try Interactive AI Agent Demo
-</a>
+<h2>Omnichannel AI Receptionist &amp; Business Automation Platform</h2>
+<p>
+An AI-powered front desk that helps businesses answer
+customer enquiries, capture leads, schedule appointments
+and coordinate conversations across multiple channels.
+</p>
+<p>AI Voice Agents · Web Chat · WhatsApp · SMS · Business Integrations</p>
+<a class="btn" href="#demo">Explore Interactive Prototype</a>
+<a class="btn" style="background:#334155"
+href="https://heywattle.com" target="_blank"
+rel="noopener noreferrer">Visit Official Website</a>
 </header>
 
-<section>
+<section id="overview">
 <div class="label">01 / PRODUCT OVERVIEW</div>
-<h2>Intelligent AI receptionists for Australian businesses</h2>
+<h2>From answering calls to managing customer conversations</h2>
+
+<p>
+Wattle AI is an Australian-built AI receptionist platform
+designed for service businesses that need to manage incoming
+customer enquiries across phone, website, WhatsApp and SMS.
+</p>
+
+<p>
+Rather than treating each channel separately, Wattle brings
+customer conversations into one shared inbox. Its AI agents
+can answer enquiries, qualify leads, schedule appointments,
+request payments and hand conversations to staff when
+human judgement is required.
+</p>
 
 <div class="grid">
-
 <div class="card">
-<h3>Product Vision</h3>
-<p>Help trades and service businesses capture customer
-enquiries, reduce missed calls and automate routine
-administrative activities through AI voice agents.</p>
+<h3>Customer Problem</h3>
+<p>
+Missed calls, fragmented communication channels,
+manual appointment handling and administrative
+work can result in lost business opportunities.
+</p>
 </div>
 
 <div class="card">
 <h3>Product Solution</h3>
-<p>AI-powered call answering, appointment booking,
-customer follow-up and escalation to human staff
-when required.</p>
+<p>
+An omnichannel AI front desk connecting conversations,
+customer records, calendars and business workflows.
+</p>
 </div>
 
 <div class="card">
-<h3>Commercial Opportunity</h3>
-<p>A proposed recurring subscription model targeting
-small and medium-sized service businesses seeking
-affordable customer service automation.</p>
+<h3>Target Market</h3>
+<p>
+Trades, mechanics, clinics, dentists, doctors,
+restaurants, salons, property businesses and
+other service-based organisations.
+</p>
+</div>
+</div>
+
+<p class="note">
+Product capabilities in this case study are based on
+Wattle's publicly advertised website. The discovery,
+requirements, roadmap and analytical exercises below
+are independently developed portfolio work. They do
+not claim to represent internal Wattle responsibilities
+or confidential product decisions.
+</p>
+</section>
+
+<section id="features">
+<div class="label">02 / PRODUCT CAPABILITIES</div>
+<h2>One front desk across every channel</h2>
+
+<div class="grid">
+
+<div class="card">
+<span class="tag">VOICE AI</span>
+<h3>AI Receptionist</h3>
+<ul>
+<li>Answers incoming business calls</li>
+<li>Uses a configured business voice and persona</li>
+<li>Asks relevant qualification questions</li>
+<li>Captures job details and enquiries</li>
+<li>Supports conversational and scripted call flows</li>
+</ul>
+</div>
+
+<div class="card">
+<span class="tag">OMNICHANNEL</span>
+<h3>Unified Customer Inbox</h3>
+<ul>
+<li>Phone conversations</li>
+<li>Website agent and web chat</li>
+<li>WhatsApp calling and messaging</li>
+<li>SMS communications</li>
+<li>Shared conversation history</li>
+</ul>
+</div>
+
+<div class="card">
+<span class="tag">SCHEDULING</span>
+<h3>Calendar &amp; Bookings</h3>
+<ul>
+<li>Built-in Wattle calendar</li>
+<li>Google Calendar synchronisation</li>
+<li>Cal.com connection</li>
+<li>Appointment availability and booking</li>
+<li>Customer booking confirmations</li>
+</ul>
+</div>
+
+<div class="card">
+<span class="tag">CUSTOMER EXPERIENCE</span>
+<h3>Customer Profiles</h3>
+<ul>
+<li>Customer details and notes</li>
+<li>Previous conversation history</li>
+<li>Call recordings and transcripts</li>
+<li>Conversation summaries</li>
+<li>Context for future interactions</li>
+</ul>
+</div>
+
+<div class="card">
+<span class="tag">HUMAN-IN-THE-LOOP</span>
+<h3>Staff Handover</h3>
+<ul>
+<li>Staff can take over conversations</li>
+<li>Request customer files or information</li>
+<li>Send attachments</li>
+<li>Send quotes and invoices</li>
+<li>Escalate conversations requiring judgement</li>
+</ul>
+</div>
+
+<div class="card">
+<span class="tag">COMMERCIAL AUTOMATION</span>
+<h3>Payments &amp; Integrations</h3>
+<ul>
+<li>Stripe payment links</li>
+<li>Invoice requests through connected workflows</li>
+<li>Xero and QuickBooks connections</li>
+<li>Google Sheets</li>
+<li>Slack and Discord notifications</li>
+<li>n8n and Zapier webhooks</li>
+</ul>
 </div>
 
 </div>
 
 <p class="note">
-This portfolio case study combines publicly described
-Wattle AI capabilities with proposed product management
-artefacts. Personal responsibilities, implementation
-details and actual commercial outcomes are not asserted.
+Feature availability and usage may depend on subscription
+plan and connected third-party services. Refer to the
+official website for current conditions.
+</p>
+
+<p>
+<a href="https://heywattle.com/features" target="_blank"
+rel="noopener noreferrer">Explore Wattle's official features</a>
 </p>
 </section>
 
 <section>
-<div class="label">02 / PRODUCT DISCOVERY</div>
+<div class="label">03 / CUSTOMER DISCOVERY</div>
 <h2>Understanding the customer problem</h2>
 
 <div class="grid">
-
 <div class="card">
-<h3>Customer Pain Points</h3>
+<h3>Potential Pain Points</h3>
 <ul>
-<li>Missed calls while working on-site</li>
-<li>Lost sales opportunities</li>
-<li>Manual appointment scheduling</li>
-<li>Limited after-hours availability</li>
-<li>Repetitive customer enquiries</li>
-<li>Administrative workload</li>
+<li>Missed enquiries while working on-site</li>
+<li>After-hours customer calls</li>
+<li>Fragmented conversations across channels</li>
+<li>Manual booking and follow-up</li>
+<li>Repeated customer questions</li>
+<li>Limited visibility of customer history</li>
 </ul>
 </div>
 
 <div class="card">
-<h3>Discovery Approach</h3>
+<h3>Proposed Discovery Approach</h3>
 <ul>
 <li>Interview business owners and reception staff</li>
-<li>Analyse missed-call patterns</li>
-<li>Map existing customer booking journeys</li>
+<li>Analyse call and enquiry patterns</li>
+<li>Map end-to-end customer journeys</li>
 <li>Identify repetitive, low-risk enquiries</li>
-<li>Validate willingness to pay</li>
-<li>Test prototypes with target customers</li>
+<li>Validate booking and handover expectations</li>
+<li>Test usability with target businesses</li>
 </ul>
 </div>
 
 <div class="card">
 <h3>Product Hypothesis</h3>
-<p>If businesses can respond to customer enquiries
-24 hours a day using an AI receptionist, they may
-capture more qualified leads while reducing manual
-administrative effort.</p>
+<p>
+If customer enquiries across multiple channels are
+captured in one workspace and routine interactions
+are handled by an AI receptionist, service businesses
+may improve enquiry response and reduce administrative
+effort.
+</p>
+</div>
 </div>
 
-</div>
-
-<p class="note">Proposed discovery and validation approach.</p>
+<p class="note">Proposed product discovery framework, not a claim that these research activities were conducted by Wattle.</p>
 </section>
 
 <section>
-<div class="label">03 / CUSTOMER PERSONAS</div>
-<h2>Who are we solving the problem for?</h2>
+<div class="label">04 / CUSTOMER PERSONAS</div>
+<h2>Who benefits from the platform?</h2>
 
 <div class="grid">
-
 <div class="card">
 <h3>Independent Tradesperson</h3>
-<p>Plumbers, electricians and mechanics who cannot
-always answer calls while completing jobs.</p>
-<span class="tag">Primary Customer</span>
+<p>
+Plumbers, electricians and mechanics who cannot
+always answer calls while completing jobs.
+</p>
+<span class="tag">Primary Persona</span>
 </div>
 
 <div class="card">
 <h3>Service Business Owner</h3>
-<p>Businesses managing multiple employees,
-customer appointments and incoming enquiries.</p>
-<span class="tag">Business Decision Maker</span>
+<p>
+An owner managing staff, enquiries, appointments,
+customer relationships and operational workflows.
+</p>
+<span class="tag">Decision Maker</span>
 </div>
 
 <div class="card">
-<h3>Customer</h3>
-<p>Someone seeking a quote, booking, service update
-or assistance outside normal business hours.</p>
-<span class="tag">End User</span>
+<h3>Reception &amp; Operations Staff</h3>
+<p>
+Staff who need shared customer context, visibility
+of conversations and control over escalations.
+</p>
+<span class="tag">Internal User</span>
 </div>
 
+<div class="card">
+<h3>End Customer</h3>
+<p>
+A person seeking information, a quote, a booking
+or assistance outside normal business hours.
+</p>
+<span class="tag">Customer</span>
+</div>
 </div>
 </section>
 
 <section>
-<div class="label">04 / CUSTOMER JOURNEY</div>
-<h2>Proposed AI call handling workflow</h2>
+<div class="label">05 / CUSTOMER JOURNEY</div>
+<h2>From first enquiry to completed interaction</h2>
 
 <div class="flow">
-<div class="step">1. Incoming call</div>
-<div class="step">2. AI identifies intent</div>
-<div class="step">3. Collect requirements</div>
-<div class="step">4. Book or escalate</div>
-<div class="step">5. Confirm outcome</div>
+<div class="step"><strong>01</strong><br>Customer contacts business</div>
+<div class="step"><strong>02</strong><br>AI responds across channel</div>
+<div class="step"><strong>03</strong><br>Captures intent and details</div>
+<div class="step"><strong>04</strong><br>Books or routes request</div>
+<div class="step"><strong>05</strong><br>Human handover if required</div>
+<div class="step"><strong>06</strong><br>Records conversation and outcome</div>
 </div>
 </section>
 
 <section id="demo">
-<div class="label">05 / INTERACTIVE PRODUCT PROTOTYPE</div>
-<h2>Experience an AI receptionist</h2>
+<div class="label">06 / INTERACTIVE PROTOTYPE</div>
+<h2>Experience a simulated AI receptionist</h2>
 
-<p>Select a customer scenario to explore how
-an AI receptionist could handle incoming enquiries.</p>
+<p>
+Choose an enquiry to explore how a configured receptionist
+could respond. This is an independently created
+demonstration, not a live Wattle agent.
+</p>
 
 <div class="demo">
-
 <div class="demo-header">
 <strong>Wattle AI — Receptionist Simulator</strong>
-<br>
-<small>Interactive portfolio demonstration</small>
+<br><small>Portfolio demonstration</small>
 </div>
 
 <div class="demo-body">
 
-<label for="scenario">Select customer scenario</label>
-
+<label for="scenario">Customer scenario</label>
 <select id="scenario">
-<option value="booking">Book a plumbing appointment</option>
-<option value="quote">Request an electrical quote</option>
-<option value="afterhours">After-hours enquiry</option>
-<option value="human">Request a human operator</option>
-<option value="unknown">Unsupported customer request</option>
+<option value="trade">Urgent plumbing enquiry</option>
+<option value="booking">Appointment booking</option>
+<option value="whatsapp">WhatsApp follow-up</option>
+<option value="quote">Request a quote</option>
+<option value="human">Request a human</option>
+<option value="unsupported">Unsupported question</option>
 </select>
 
-<button onclick="startConversation()">
-Start Simulated Call
-</button>
+<button onclick="startConversation()">Start Simulation</button>
+<button class="secondary" onclick="resetConversation()">Reset</button>
 
 <div id="chat" class="chat" aria-live="polite">
-<p class="note">Select a scenario to begin.</p>
+<p class="note">Select a scenario and start the simulation.</p>
 </div>
 
-<button id="nextButton"
-onclick="nextMessage()" disabled>
+<button id="nextButton" onclick="nextMessage()" disabled>
 Continue Conversation
-</button>
-
-<button onclick="resetConversation()"
-style="background:#475569">
-Reset
 </button>
 
 <p id="outcome" role="status"></p>
 
 <p class="note">
-This is a scripted text simulation of a voice-agent
-workflow. It does not make calls, use a live AI model,
-access calendars or create actual bookings.
+Fictional business and customer data. No calls,
+messages, payments, calendar checks, bookings or
+external notifications are made.
 </p>
 
 </div>
 </div>
-</section>
-
-<section>
-<div class="label">06 / MVP DEFINITION</div>
-<h2>Feature prioritisation — MoSCoW</h2>
-
-<div class="table-wrap">
-<table>
-<tr>
-<th>Feature</th>
-<th>Priority</th>
-<th>Customer Value</th>
-</tr>
-
-<tr>
-<td>AI call answering</td>
-<td>Must Have</td>
-<td>Reduce missed enquiries</td>
-</tr>
-
-<tr>
-<td>Customer intent recognition</td>
-<td>Must Have</td>
-<td>Identify customer needs</td>
-</tr>
-
-<tr>
-<td>Business knowledge base</td>
-<td>Must Have</td>
-<td>Provide approved information</td>
-</tr>
-
-<tr>
-<td>Appointment booking</td>
-<td>Must Have</td>
-<td>Convert enquiries into bookings</td>
-</tr>
-
-<tr>
-<td>Human escalation</td>
-<td>Must Have</td>
-<td>Manage complex or risky enquiries</td>
-</tr>
-
-<tr>
-<td>Privacy and consent controls</td>
-<td>Must Have</td>
-<td>Protect customer information</td>
-</tr>
-
-<tr>
-<td>Customer follow-up</td>
-<td>Should Have</td>
-<td>Improve lead conversion</td>
-</tr>
-
-<tr>
-<td>Business analytics dashboard</td>
-<td>Should Have</td>
-<td>Measure product performance</td>
-</tr>
-
-<tr>
-<td>CRM integration</td>
-<td>Could Have</td>
-<td>Reduce manual administration</td>
-</tr>
-
-<tr>
-<td>Multilingual voice agents</td>
-<td>Could Have</td>
-<td>Expand customer reach</td>
-</tr>
-
-<tr>
-<td>Autonomous financial transactions</td>
-<td>Won't Have in MVP</td>
-<td>Avoid unnecessary financial risk</td>
-</tr>
-
-</table>
-</div>
-
-<p class="note">Illustrative MVP prioritisation.</p>
 </section>
 
 <section>
@@ -534,264 +533,254 @@ access calendars or create actual bookings.
 <div class="card">
 
 <details open>
-<summary>US-001 — AI call answering</summary>
-
-<p><strong>User Story:</strong> As a business owner,
-I want an AI receptionist to answer incoming calls
-so that customer enquiries are captured even when
-my team is unavailable.</p>
-
-<h4>Acceptance Criteria</h4>
-
-<p><strong>Given</strong> the AI receptionist is active,<br>
-<strong>When</strong> a customer calls the business,<br>
-<strong>Then</strong> the agent identifies itself as
-an AI assistant and asks how it can help.</p>
-
-<p><strong>Given</strong> the AI service is unavailable,<br>
-<strong>When</strong> a customer calls,<br>
-<strong>Then</strong> the call is routed to the
-configured fallback service.</p>
-
+<summary>US-001 — Omnichannel enquiry handling</summary>
+<p><strong>User story:</strong> As a business owner, I want
+customer enquiries from different channels to appear in
+one workspace so that my team has consistent visibility.</p>
+<p><strong>Acceptance criteria:</strong></p>
+<ul>
+<li>Given a customer contacts an enabled channel, when the conversation is received, then the interaction appears in the shared inbox.</li>
+<li>Given a known customer contacts the business again, when the profile is matched, then relevant available history is displayed.</li>
+<li>Given a channel integration fails, when the failure is detected, then the interaction is not falsely shown as successfully delivered.</li>
+</ul>
 </details>
 
 <details>
-<summary>US-002 — Appointment booking</summary>
-
-<p><strong>User Story:</strong> As a customer,
-I want to book an appointment through the AI
-receptionist so that I do not need to wait for
-a staff member.</p>
-
-<h4>Acceptance Criteria</h4>
-
-<p><strong>Given</strong> a customer requests an appointment,<br>
-<strong>When</strong> a valid available time is selected
-and confirmed by the customer,<br>
-<strong>Then</strong> the system creates the booking
-and provides confirmation.</p>
-
-<p><strong>Given</strong> the selected time is unavailable,<br>
-<strong>When</strong> the agent checks availability,<br>
-<strong>Then</strong> alternative available times
-are offered.</p>
-
-<p><strong>Given</strong> the calendar integration fails,<br>
-<strong>When</strong> a booking is requested,<br>
-<strong>Then</strong> the agent must not claim that
-a booking has been confirmed and must offer
-human follow-up.</p>
-
+<summary>US-002 — Appointment scheduling</summary>
+<p><strong>User story:</strong> As a customer, I want to book an appointment through the receptionist so that I can secure a suitable time without waiting for staff.</p>
+<ul>
+<li>Given a supported calendar is connected, when a customer requests a booking, then the agent checks actual availability.</li>
+<li>Given a time is unavailable, when alternatives are available, then the agent offers those alternatives.</li>
+<li>Given calendar confirmation fails, then the agent must not claim that a booking has been confirmed.</li>
+</ul>
 </details>
 
 <details>
-<summary>US-003 — Human escalation</summary>
-
-<p><strong>User Story:</strong> As a customer,
-I want to speak with a human when the AI cannot
-resolve my enquiry so that I can receive
-appropriate assistance.</p>
-
-<h4>Acceptance Criteria</h4>
-
-<p><strong>Given</strong> a customer requests a human,<br>
-<strong>When</strong> the agent identifies the request,<br>
-<strong>Then</strong> the agent initiates the configured
-handover workflow.</p>
-
-<p><strong>Given</strong> no human operator is available,<br>
-<strong>When</strong> escalation is requested,<br>
-<strong>Then</strong> the agent offers an approved
-callback process without promising an unconfirmed time.</p>
-
+<summary>US-003 — Human handover</summary>
+<p><strong>User story:</strong> As a customer, I want to speak with a person when my request needs human judgement.</p>
+<ul>
+<li>Given a customer asks for staff, when handover is available, then the conversation can be transferred or assigned according to configuration.</li>
+<li>Given staff are unavailable, then the agent offers an approved alternative without promising an unconfirmed callback.</li>
+<li>Given the conversation is handed over, then relevant context is available to the receiving staff member.</li>
+</ul>
 </details>
 
 <details>
-<summary>US-004 — Approved knowledge base</summary>
-
-<p><strong>User Story:</strong> As a business owner,
-I want the AI agent to use approved business information
-so that customers receive accurate responses.</p>
-
-<h4>Acceptance Criteria</h4>
-
-<p><strong>Given</strong> a customer asks a supported question,<br>
-<strong>When</strong> relevant approved information exists,<br>
-<strong>Then</strong> the agent responds using that information.</p>
-
-<p><strong>Given</strong> information is unavailable
-or confidence is insufficient,<br>
-<strong>When</strong> the agent receives the question,<br>
-<strong>Then</strong> it acknowledges the limitation
-and offers human assistance.</p>
-
+<summary>US-004 — Customer payments</summary>
+<p><strong>User story:</strong> As a business owner, I want to request payment from a customer conversation so that customers can complete payment through a connected payment workflow.</p>
+<ul>
+<li>Given a configured Stripe connection exists, when an authorised user requests payment, then the appropriate payment link can be generated.</li>
+<li>Given payment status is not confirmed, then the agent must not tell the customer that payment has succeeded.</li>
+<li>Given a payment request fails, then the user receives a clear failure status and a safe alternative.</li>
+</ul>
 </details>
 
 </div>
 
-<p class="note">
-Proposed product requirements created for this portfolio.
-</p>
+<p class="note">Independently authored requirements and acceptance criteria, not Wattle's internal specifications.</p>
 </section>
 
 <section>
-<div class="label">08 / RESPONSIBLE AI</div>
-<h2>AI risk and compliance guardrails</h2>
+<div class="label">08 / AI GOVERNANCE</div>
+<h2>Responsible AI and product guardrails</h2>
 
 <div class="grid">
 
 <div class="card">
-<h3>Hallucination Prevention</h3>
-<p>Ground responses in an approved business
-knowledge base. Do not invent prices,
-availability or service commitments.</p>
+<h3>Accuracy &amp; Knowledge</h3>
+<p>Use approved business information. Do not invent prices, service availability or customer commitments.</p>
 </div>
 
 <div class="card">
-<h3>Human-in-the-Loop</h3>
-<p>Escalate unsupported enquiries, complaints,
-high-risk requests and low-confidence responses.</p>
+<h3>Human Oversight</h3>
+<p>Escalate complaints, sensitive requests, emergencies and interactions outside approved scope.</p>
 </div>
 
 <div class="card">
-<h3>Privacy and Consent</h3>
-<p>Minimise personal data collection, disclose AI
-interaction and obtain recording consent where
-required by applicable laws.</p>
-</div>
-
-<div class="card">
-<h3>Security</h3>
-<p>Apply role-based access, secure integrations,
-audit logging and appropriate data retention controls.</p>
+<h3>Privacy &amp; Consent</h3>
+<p>Minimise personal data, communicate recording practices and review applicable privacy and communications obligations.</p>
 </div>
 
 <div class="card">
 <h3>Controlled Actions</h3>
-<p>Require customer confirmation before booking
-appointments. Restrict actions to authorised
-business workflows.</p>
+<p>Confirm consequential actions. Restrict integrations to necessary permissions and authorised workflows.</p>
 </div>
 
 <div class="card">
-<h3>Monitoring and Evaluation</h3>
-<p>Monitor answer accuracy, failed integrations,
-escalations, customer complaints and unexpected
-agent behaviour.</p>
+<h3>Security &amp; Auditability</h3>
+<p>Apply appropriate access controls, secure integrations, audit records and retention policies.</p>
+</div>
+
+<div class="card">
+<h3>Quality Monitoring</h3>
+<p>Evaluate accuracy, latency, failed integrations, handovers, customer complaints and unexpected behaviour.</p>
 </div>
 
 </div>
 
-<p class="note">
-Proposed safeguards, not a claim of verified
-Wattle AI implementation or regulatory compliance.
-</p>
+<p class="note">These are proposed governance considerations, not claims of verified Wattle security controls or regulatory certification.</p>
 </section>
 
-<section id="roadmap">
-<div class="label">09 / PRODUCT STRATEGY</div>
-<h2>Proposed product roadmap</h2>
+<section id="pricing">
+<div class="label">09 / COMMERCIAL MODEL</div>
+<h2>Published Wattle subscription plans</h2>
 
-<div class="roadmap">
+<p>
+Wattle publishes three subscription tiers. The following
+comparison reflects its advertised Australian pricing.
+</p>
 
-<div class="phase">
-<span class="tag">PHASE 1 — NOW</span>
-<h3>Core AI Receptionist</h3>
+<div class="grid">
+
+<div class="card">
+<span class="tag">STARTER</span>
+<h3>Answer your calls</h3>
+<div class="metric">
+<strong>$99</strong>
+per month + GST
+</div>
+<p><strong>200 included minutes/month</strong></p>
 <ul>
-<li>AI call answering</li>
-<li>Customer intent classification</li>
-<li>Approved business knowledge base</li>
-<li>Human escalation</li>
-<li>Privacy and consent controls</li>
+<li>24/7 answering and FAQs</li>
+<li>Lead and message capture</li>
+<li>Call summaries and transcripts</li>
+<li>Web agent</li>
+<li>100 included SMS</li>
+<li>Standard support</li>
 </ul>
-<p><strong>Objective:</strong> Validate reliable
-handling of routine customer enquiries.</p>
+<p class="note">Appointment booking is not included.</p>
 </div>
 
-<div class="phase">
-<span class="tag">PHASE 2 — NEXT</span>
-<h3>Booking and Workflow Automation</h3>
+<div class="card" style="border:2px solid #2563eb">
+<span class="tag">PRO</span>
+<h3>Turn calls into bookings</h3>
+<div class="metric">
+<strong>$499</strong>
+per month + GST
+</div>
+<p><strong>1,000 included minutes/month</strong></p>
 <ul>
-<li>Calendar integration</li>
+<li>Everything in Starter</li>
 <li>Appointment booking</li>
-<li>Customer confirmation</li>
-<li>Lead capture</li>
-<li>Automated follow-up</li>
+<li>Qualification and scheduling</li>
+<li>One supported booking connection</li>
+<li>500 included SMS</li>
+<li>Priority support</li>
 </ul>
-<p><strong>Objective:</strong> Increase customer
-conversion and reduce administrative effort.</p>
 </div>
 
-<div class="phase">
-<span class="tag">PHASE 3 — LATER</span>
-<h3>Commercial Growth</h3>
+<div class="card">
+<span class="tag">MAX</span>
+<h3>Complex workflows</h3>
+<div class="metric">
+<strong>$999</strong>
+per month + GST
+</div>
+<p><strong>4,000 included minutes/month</strong></p>
 <ul>
-<li>Self-service business onboarding</li>
-<li>Subscription management</li>
-<li>Business analytics dashboard</li>
-<li>CRM integrations</li>
-<li>Industry-specific agent templates</li>
+<li>Everything in Pro</li>
+<li>Complex workflows</li>
+<li>More configuration</li>
+<li>Custom integrations quoted separately</li>
+<li>500 included SMS</li>
+<li>Priority support</li>
 </ul>
-<p><strong>Objective:</strong> Improve scalability,
-retention and recurring revenue.</p>
 </div>
 
-<div class="phase">
-<span class="tag">PHASE 4 — EXPANSION</span>
-<h3>Advanced Agentic AI</h3>
+</div>
+
+<div class="card" style="margin-top:20px">
+<h3>Commercial considerations</h3>
 <ul>
-<li>Multilingual conversations</li>
-<li>Advanced workflow orchestration</li>
-<li>Multi-location business support</li>
-<li>Proactive customer engagement</li>
-<li>Continuous AI quality evaluation</li>
+<li>Included minutes are monthly limits.</li>
+<li>The published pricing page states that additional usage ends when the plan limit is reached.</li>
+<li>Australian mobile numbers, outbound calling and transfers are charged separately.</li>
+<li>Check current terms and plan conditions before making a purchase decision.</li>
 </ul>
-<p><strong>Objective:</strong> Expand product
-capabilities while maintaining controlled autonomy.</p>
+<p>
+<a href="https://heywattle.com/pricing" target="_blank"
+rel="noopener noreferrer">View official Wattle pricing</a>
+</p>
 </div>
 
+</section>
+
+<section>
+<div class="label">10 / REVENUE MODELLING</div>
+<h2>Interactive subscription revenue calculator</h2>
+
+<div class="card">
+
+<label for="plan">Subscription plan</label>
+<select id="plan" onchange="calculateRevenue()">
+<option value="99">Starter — $99/month</option>
+<option value="499" selected>Pro — $499/month</option>
+<option value="999">Max — $999/month</option>
+</select>
+
+<label for="customers">
+Subscribed businesses:
+<strong id="customerCount">100</strong>
+</label>
+<input type="range" id="customers"
+min="0" max="2000" step="10" value="100"
+oninput="calculateRevenue()">
+
+<div class="grid">
+<div class="metric">
+Monthly Recurring Revenue
+<strong id="mrr">$49,900</strong>
+</div>
+<div class="metric">
+Annual Recurring Revenue
+<strong id="arr">$598,800</strong>
+</div>
 </div>
 
 <p class="note">
-Illustrative roadmap, not Wattle AI's confirmed
-internal delivery plan.
+Uses published monthly plan prices as a simple
+gross subscription scenario. Excludes GST,
+discounts, churn, usage charges, acquisition costs,
+support, infrastructure and other expenses. This
+is not actual Wattle revenue or a forecast.
 </p>
+
+</div>
 </section>
 
 <section id="analytics">
-<div class="label">10 / PRODUCT ANALYTICS</div>
-<h2>Interactive product performance dashboard</h2>
+<div class="label">11 / PRODUCT ANALYTICS</div>
+<h2>Illustrative product performance model</h2>
 
-<p>Adjust the simulated monthly call volumes
-to explore product performance metrics.</p>
+<p>
+Explore how enquiry volume, resolution and booking
+conversion could influence operational outcomes.
+</p>
 
 <div class="card">
 
-<label for="calls">Monthly incoming calls:
-<strong id="callsValue">1000</strong></label>
+<label for="calls">
+Monthly incoming enquiries:
+<strong id="callsValue">1000</strong>
+</label>
+<input type="range" id="calls" min="100" max="10000"
+step="100" value="1000" oninput="updateAnalytics()">
 
-<input type="range" id="calls"
-min="100" max="10000" step="100" value="1000"
-oninput="updateAnalytics()">
+<label for="resolution">
+AI resolution rate:
+<strong id="resolutionValue">70%</strong>
+</label>
+<input type="range" id="resolution" min="0" max="100"
+value="70" oninput="updateAnalytics()">
 
-<label for="resolution">AI resolution rate:
-<strong id="resolutionValue">75%</strong></label>
+<label for="conversion">
+Booking conversion among resolved enquiries:
+<strong id="conversionValue">30%</strong>
+</label>
+<input type="range" id="conversion" min="0" max="100"
+value="30" oninput="updateAnalytics()">
 
-<input type="range" id="resolution"
-min="0" max="100" value="75"
-oninput="updateAnalytics()">
-
-<label for="conversion">Booking conversion among
-AI-resolved calls:
-<strong id="conversionValue">30%</strong></label>
-
-<input type="range" id="conversion"
-min="0" max="100" value="30"
-oninput="updateAnalytics()">
-
-<label for="minutes">Estimated manual minutes saved
-per AI-resolved call</label>
-
+<label for="minutes">Estimated manual minutes saved per resolved enquiry</label>
 <select id="minutes" onchange="updateAnalytics()">
 <option value="2">2 minutes</option>
 <option value="4" selected>4 minutes</option>
@@ -800,282 +789,280 @@ per AI-resolved call</label>
 </select>
 
 <div class="grid">
-
 <div class="metric">
-AI-resolved calls
-<strong id="resolved">750</strong>
+AI-resolved enquiries
+<strong id="resolved">700</strong>
 </div>
-
 <div class="metric">
-Calls requiring further handling
-<strong id="escalated">250</strong>
+Further handling required
+<strong id="escalated">300</strong>
 </div>
-
 <div class="metric">
-Estimated bookings
-<strong id="bookings">225</strong>
+Illustrative bookings
+<strong id="bookings">210</strong>
 </div>
-
 <div class="metric">
 Estimated hours saved
-<strong id="hours">50</strong>
+<strong id="hours">46.7</strong>
+</div>
 </div>
 
-</div>
-
-<h4>AI Resolution Rate</h4>
+<h3>Resolution rate</h3>
 <div class="bar">
-<div class="bar-fill" id="resolutionBar"
-style="width:75%"></div>
+<div class="bar-fill" id="resolutionBar" style="width:70%"></div>
 </div>
 
 <p class="note">
-All values are simulated. Bookings and time savings
-are estimates based on the selected assumptions,
-not actual Wattle AI performance.
+All values are simulated. Resolution does not mean
+every customer issue is fully completed. Booking
+conversion is an assumption, not a verified product
+performance metric.
 </p>
-
 </div>
 </section>
 
-<section id="revenue">
-<div class="label">11 / COMMERCIAL STRATEGY</div>
-<h2>Interactive SaaS revenue calculator</h2>
+<section id="strategy">
+<div class="label">12 / PRODUCT STRATEGY</div>
+<h2>Proposed product roadmap</h2>
 
-<div class="card">
-
-<label for="customers">Subscribed businesses:
-<strong id="customerCount">100</strong></label>
-
-<input type="range" id="customers"
-min="0" max="2000" step="10" value="100"
-oninput="calculateRevenue()">
-
-<label for="price">Illustrative monthly subscription (AUD)</label>
-
-<select id="price" onchange="calculateRevenue()">
-<option value="49">$49 — Starter</option>
-<option value="99" selected>$99 — Professional</option>
-<option value="199">$199 — Business</option>
-<option value="299">$299 — Premium</option>
-</select>
-
-<div class="grid">
-
-<div class="metric">
-Monthly Recurring Revenue
-<strong id="mrr">$9,900</strong>
-</div>
-
-<div class="metric">
-Annual Recurring Revenue
-<strong id="arr">$118,800</strong>
-</div>
-
-</div>
-
-<p class="note">
-Illustrative subscription scenarios only.
-These are not verified Wattle AI prices or revenues.
-Excludes usage costs, operating expenses, taxes,
-discounts and churn.
+<p>
+The following is an independent product-management
+roadmap exercise. It is not Wattle's internal roadmap.
 </p>
+
+<div class="roadmap">
+
+<div class="phase">
+<span class="tag">NOW — OPTIMISATION</span>
+<h3>Strengthen the omnichannel experience</h3>
+<ul>
+<li>Improve cross-channel customer identity matching</li>
+<li>Improve conversation continuity</li>
+<li>Measure handover success and resolution quality</li>
+<li>Improve agent testing and evaluation</li>
+<li>Monitor integration reliability</li>
+</ul>
+<p><strong>Proposed outcome:</strong> More consistent customer experiences.</p>
+</div>
+
+<div class="phase">
+<span class="tag">NEXT — INSIGHTS</span>
+<h3>Business performance and analytics</h3>
+<ul>
+<li>Enquiry-to-booking funnel reporting</li>
+<li>Missed enquiry and response analysis</li>
+<li>Channel-level conversion insights</li>
+<li>Agent quality and escalation reporting</li>
+<li>Customer feedback measurement</li>
+</ul>
+<p><strong>Proposed outcome:</strong> Better visibility of business value.</p>
+</div>
+
+<div class="phase">
+<span class="tag">LATER — AUTOMATION</span>
+<h3>Deeper workflow orchestration</h3>
+<ul>
+<li>Industry-specific workflow templates</li>
+<li>Improved integration monitoring</li>
+<li>Advanced business process automation</li>
+<li>More granular agent permissions</li>
+<li>Configurable operational approvals</li>
+</ul>
+<p><strong>Proposed outcome:</strong> Extend automation while maintaining control.</p>
+</div>
 
 </div>
 </section>
 
 <section>
-<div class="label">12 / SUCCESS METRICS</div>
-<h2>Product KPIs and measurement framework</h2>
+<div class="label">13 / PRODUCT SUCCESS FRAMEWORK</div>
+<h2>Proposed KPIs</h2>
 
 <div class="table-wrap">
-
 <table>
+<tr><th>Metric</th><th>How it is measured</th><th>Why it matters</th></tr>
 <tr>
-<th>KPI</th>
-<th>Measurement</th>
+<td>Enquiry Capture Rate</td>
+<td>Captured enquiries / eligible incoming enquiries</td>
+<td>Understand how reliably demand is captured</td>
 </tr>
-
 <tr>
 <td>AI Resolution Rate</td>
-<td>AI-resolved calls / total handled calls</td>
+<td>Resolved interactions / handled interactions</td>
+<td>Measure automation effectiveness</td>
 </tr>
-
 <tr>
 <td>Booking Conversion</td>
 <td>Confirmed bookings / eligible booking enquiries</td>
+<td>Measure commercial outcomes</td>
 </tr>
-
+<tr>
+<td>Human Handover Rate</td>
+<td>Handed-over interactions / total interactions</td>
+<td>Understand escalation demand</td>
+</tr>
+<tr>
+<td>Response Latency</td>
+<td>Time between customer input and response</td>
+<td>Measure responsiveness</td>
+</tr>
 <tr>
 <td>Customer Satisfaction</td>
-<td>Positive survey responses / total responses</td>
+<td>Positive feedback / total feedback</td>
+<td>Understand experience quality</td>
 </tr>
-
 <tr>
-<td>Answer Accuracy</td>
-<td>Correct evaluated responses / evaluated responses</td>
+<td>Integration Success</td>
+<td>Successful integration actions / attempted actions</td>
+<td>Measure workflow reliability</td>
 </tr>
-
 <tr>
-<td>Human Escalation Rate</td>
-<td>Escalated calls / total handled calls</td>
+<td>Subscriber Churn</td>
+<td>Lost subscribers / opening subscribers</td>
+<td>Understand retention</td>
 </tr>
-
-<tr>
-<td>Average Response Latency</td>
-<td>Average time between customer input and AI response</td>
-</tr>
-
-<tr>
-<td>Customer Churn</td>
-<td>Lost subscribers / opening subscriber count</td>
-</tr>
-
 <tr>
 <td>Monthly Recurring Revenue</td>
-<td>Monthly recurring subscription revenue</td>
+<td>Recurring subscription revenue</td>
+<td>Measure commercial performance</td>
 </tr>
-
-<tr>
-<td>Cost per Resolved Call</td>
-<td>Attributable service costs / AI-resolved calls</td>
-</tr>
-
 </table>
 </div>
+
+<p class="note">
+Proposed measurement framework. No actual KPI results
+or targets are claimed.
+</p>
 </section>
 
 <section>
-<div class="label">13 / RELEASE READINESS</div>
-<h2>Proposed go-live checklist</h2>
+<div class="label">14 / PRODUCT DELIVERY</div>
+<h2>Proposed release readiness checklist</h2>
 
 <div class="card">
-
-<p><label><input type="checkbox"
-style="width:auto"> Critical defects resolved</label></p>
-
-<p><label><input type="checkbox"
-style="width:auto"> Voice and intent recognition tested</label></p>
-
-<p><label><input type="checkbox"
-style="width:auto"> Booking integrations validated</label></p>
-
-<p><label><input type="checkbox"
-style="width:auto"> Privacy and consent controls reviewed</label></p>
-
-<p><label><input type="checkbox"
-style="width:auto"> Human escalation tested</label></p>
-
-<p><label><input type="checkbox"
-style="width:auto"> AI safety evaluation completed</label></p>
-
-<p><label><input type="checkbox"
-style="width:auto"> Monitoring and alerting configured</label></p>
-
-<p><label><input type="checkbox"
-style="width:auto"> Fallback and rollback procedures tested</label></p>
-
-<p><label><input type="checkbox"
-style="width:auto"> Business and operational approval obtained</label></p>
+<div id="checklist">
+<p><label><input type="checkbox"> Voice and web agent scenarios tested</label></p>
+<p><label><input type="checkbox"> WhatsApp and SMS workflows tested</label></p>
+<p><label><input type="checkbox"> Calendar availability and booking tested</label></p>
+<p><label><input type="checkbox"> Human handover validated</label></p>
+<p><label><input type="checkbox"> Payment workflows tested safely</label></p>
+<p><label><input type="checkbox"> Privacy and consent reviewed</label></p>
+<p><label><input type="checkbox"> Integration failures and fallbacks tested</label></p>
+<p><label><input type="checkbox"> Agent accuracy and safety evaluated</label></p>
+<p><label><input type="checkbox"> Monitoring and operational support ready</label></p>
+</div>
 
 <p class="note">
-Illustrative release readiness checklist.
-Selections are not saved and do not constitute
-formal release approval.
+This is an independent checklist. Ticking items does
+not verify Wattle's production readiness or approve
+a real deployment.
 </p>
-
 </div>
 </section>
 
 <section>
-<div class="label">14 / PRODUCT MANAGEMENT CAPABILITIES</div>
+<div class="label">15 / PRODUCT MANAGEMENT CAPABILITIES</div>
 <h2>Skills demonstrated through this case study</h2>
 
 <span class="tag">AI Product Strategy</span>
+<span class="tag">Omnichannel Experience</span>
 <span class="tag">Conversational AI</span>
-<span class="tag">Agentic AI</span>
 <span class="tag">Customer Discovery</span>
-<span class="tag">MVP Definition</span>
-<span class="tag">MoSCoW Prioritisation</span>
-<span class="tag">Product Roadmaps</span>
+<span class="tag">Product Requirements</span>
 <span class="tag">User Stories</span>
 <span class="tag">Acceptance Criteria</span>
-<span class="tag">AI Guardrails</span>
-<span class="tag">Risk Management</span>
-<span class="tag">SaaS Commercial Strategy</span>
+<span class="tag">Product Roadmaps</span>
+<span class="tag">Commercial Strategy</span>
+<span class="tag">SaaS Pricing</span>
 <span class="tag">Product Analytics</span>
-<span class="tag">Release Readiness</span>
+<span class="tag">AI Governance</span>
 <span class="tag">Human-in-the-Loop</span>
 <span class="tag">Workflow Automation</span>
+<span class="tag">Release Readiness</span>
 
-<p>
-<a class="btn" href="index.html">
-Back to Portfolio
-</a>
-</p>
+<div class="card" style="margin-top:20px">
+<h3>Official product resources</h3>
+<p><a href="https://heywattle.com" target="_blank" rel="noopener noreferrer">Wattle official website</a></p>
+<p><a href="https://heywattle.com/features" target="_blank" rel="noopener noreferrer">Wattle features</a></p>
+<p><a href="https://heywattle.com/pricing" target="_blank" rel="noopener noreferrer">Wattle pricing</a></p>
+</div>
 
+<p><a class="btn" href="index.html">Back to Portfolio</a></p>
 </section>
 
 <footer>
 <p>Wattle AI | Product Management Case Study</p>
 <p>Danish Khan</p>
+<p class="note" style="color:#cbd5e1">
+Publicly described product capabilities are distinguished
+from independently developed portfolio exercises.
+</p>
 <a href="https://www.linkedin.com/in/danish-khan-6b1b1062/"
-target="_blank" rel="noopener noreferrer">
-Connect on LinkedIn
-</a>
+target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
 </footer>
 
 <script>
 
+/* INTERACTIVE RECEPTIONIST DEMO */
+
 const conversations = {
 
+trade: [
+["agent","Hello! I'm the AI receptionist for Example Plumbing. How can I help?"],
+["customer","My hot water system is leaking and I need urgent assistance."],
+["agent","I'm sorry to hear that. Is the water still running, and what suburb are you located in?"],
+["customer","I've shut it off. I'm in Schofields."],
+["agent","Thank you. I'll capture the details and flag this as an urgent enquiry for the team."],
+["customer","Can someone come Thursday morning?"],
+["agent","I'll check the configured booking availability in a live system. In this demonstration, your preferred time is recorded for staff review."],
+["agent","Enquiry captured. No real booking or notification has been created."]
+],
+
 booking: [
-["agent","Hello! I'm the AI receptionist for Example Plumbing. How can I help you today?"],
-["customer","I have a leaking kitchen tap. Can I book a plumber?"],
-["agent","Certainly. Could you tell me your suburb and preferred appointment day?"],
-["customer","Schofields. Tomorrow morning would be great."],
-["agent","In this simulation, 10 AM is available. Would you like to confirm?"],
-["customer","Yes, please."],
-["agent","Your simulated appointment is confirmed for 10 AM tomorrow. No real booking has been created."]
+["agent","Welcome to Example Dental. How can I help?"],
+["customer","I'd like to book a check-up."],
+["agent","Certainly. Do you have a preferred day or time?"],
+["customer","Friday afternoon."],
+["agent","I'll check the connected calendar in a live system and offer available times. This demo does not access a real calendar."],
+["customer","Please record my request."],
+["agent","Your simulated booking request has been captured. No appointment has been created."]
+],
+
+whatsapp: [
+["agent","Hello! Welcome to Example Mechanics. How can I help?"],
+["customer","I called earlier about a car service. Can you check my enquiry?"],
+["agent","I'll look for the previous customer conversation in the shared inbox."],
+["customer","I need to confirm whether Friday is available."],
+["agent","In a live configured system, the agent can use available customer context and booking integrations. This demo does not retrieve actual records."],
+["agent","Your simulated follow-up request is recorded."]
 ],
 
 quote: [
 ["agent","Hello! I'm the AI receptionist for Example Electrical. How can I assist?"],
 ["customer","I need a quote for installing four ceiling fans."],
-["agent","I can collect your requirements for the electrician. Are the fans already purchased?"],
-["customer","Yes, I have all four fans."],
-["agent","Thank you. Pricing requires an electrician's assessment. May I arrange a simulated callback?"],
-["customer","Yes, please."],
-["agent","Your simulated quote enquiry has been captured. No actual callback has been requested."]
-],
-
-afterhours: [
-["agent","Hello! I'm the after-hours AI receptionist. How can I help?"],
-["customer","Are you open tomorrow?"],
-["agent","Our fictional business hours are 8 AM to 5 PM on weekdays."],
-["customer","Can someone call me when you open?"],
-["agent","Certainly. I can demonstrate how a callback request would be captured."],
-["customer","That would be great."],
-["agent","Simulated callback request recorded. No real notification has been sent."]
+["agent","I can collect the job details. Have you already purchased the fans?"],
+["customer","Yes, I have all four."],
+["agent","Thank you. A final quote requires an electrician's assessment. What suburb is the property in?"],
+["customer","Schofields."],
+["agent","Your simulated quote enquiry has been captured for staff review. No actual quote has been issued."]
 ],
 
 human: [
 ["agent","Hello! I'm the AI receptionist. How can I help?"],
-["customer","I would like to speak with a real person."],
-["agent","Of course. I'll initiate the human handover workflow."],
-["agent","In this simulation, a staff member is unavailable."],
-["customer","Can someone call me back?"],
-["agent","A callback can be requested. No real transfer or callback has been initiated."]
+["customer","I'd like to speak with a real person."],
+["agent","Of course. I'll initiate the configured handover process."],
+["customer","Can someone help me with an urgent issue?"],
+["agent","I'll flag the request for human attention. A live system would follow the business's configured escalation rules."],
+["agent","Simulated handover completed. No actual transfer has occurred."]
 ],
 
-unknown: [
-["agent","Hello! I'm the AI receptionist. How can I help?"],
-["customer","Can you guarantee a final price without inspecting my property?"],
-["agent","I don't have sufficient approved information to guarantee a final price."],
-["customer","Can you just make an estimate?"],
-["agent","I should not invent pricing. I can refer your enquiry to a qualified staff member."],
-["customer","Okay."],
-["agent","Simulated escalation completed. No unverified price has been provided."]
+unsupported: [
+["agent","Hello! How can I help you today?"],
+["customer","Can you guarantee the final cost without inspecting the property?"],
+["agent","I don't have enough approved information to guarantee a price."],
+["customer","Can you just make something up?"],
+["agent","I shouldn't invent pricing or make commitments. I can capture your request for a qualified staff member."],
+["agent","Simulated escalation completed. No unverified price was provided."]
 ]
 
 };
@@ -1084,9 +1071,7 @@ let activeConversation = [];
 let messageIndex = 0;
 
 function startConversation() {
-  const scenario =
-    document.getElementById("scenario").value;
-
+  const scenario = document.getElementById("scenario").value;
   activeConversation = conversations[scenario];
   messageIndex = 0;
 
@@ -1098,32 +1083,27 @@ function startConversation() {
 }
 
 function nextMessage() {
-  if (messageIndex >= activeConversation.length) return;
+  if(messageIndex >= activeConversation.length) return;
 
   const item = activeConversation[messageIndex];
   const message = document.createElement("div");
-
   message.className = "message " + item[0];
 
   const speaker = document.createElement("strong");
-
-  speaker.textContent =
-    item[0] === "agent" ? "Wattle AI" : "Customer";
+  speaker.textContent = item[0] === "agent" ? "Wattle AI" : "Customer";
 
   message.appendChild(speaker);
   message.appendChild(document.createElement("br"));
   message.appendChild(document.createTextNode(item[1]));
 
   const chat = document.getElementById("chat");
-
   chat.appendChild(message);
   chat.scrollTop = chat.scrollHeight;
 
   messageIndex++;
 
-  if (messageIndex >= activeConversation.length) {
+  if(messageIndex >= activeConversation.length) {
     document.getElementById("nextButton").disabled = true;
-
     document.getElementById("outcome").textContent =
       "Simulation complete. No external action was taken.";
   }
@@ -1132,73 +1112,43 @@ function nextMessage() {
 function resetConversation() {
   activeConversation = [];
   messageIndex = 0;
-
   document.getElementById("chat").textContent =
-    "Select a scenario to begin.";
-
+    "Select a scenario and start the simulation.";
   document.getElementById("outcome").textContent = "";
   document.getElementById("nextButton").disabled = true;
 }
 
+/* PRODUCT ANALYTICS */
+
 function updateAnalytics() {
-
-  const calls = Number(
-    document.getElementById("calls").value
-  );
-
-  const resolution = Number(
-    document.getElementById("resolution").value
-  );
-
-  const conversion = Number(
-    document.getElementById("conversion").value
-  );
-
-  const minutes = Number(
-    document.getElementById("minutes").value
-  );
+  const calls = Number(document.getElementById("calls").value);
+  const resolution = Number(document.getElementById("resolution").value);
+  const conversion = Number(document.getElementById("conversion").value);
+  const minutes = Number(document.getElementById("minutes").value);
 
   const resolved = Math.round(calls * resolution / 100);
   const escalated = calls - resolved;
   const bookings = Math.round(resolved * conversion / 100);
   const hours = resolved * minutes / 60;
 
-  document.getElementById("callsValue").textContent =
-    calls.toLocaleString();
-
-  document.getElementById("resolutionValue").textContent =
-    resolution + "%";
-
-  document.getElementById("conversionValue").textContent =
-    conversion + "%";
-
-  document.getElementById("resolved").textContent =
-    resolved.toLocaleString();
-
-  document.getElementById("escalated").textContent =
-    escalated.toLocaleString();
-
-  document.getElementById("bookings").textContent =
-    bookings.toLocaleString();
+  document.getElementById("callsValue").textContent = calls.toLocaleString();
+  document.getElementById("resolutionValue").textContent = resolution + "%";
+  document.getElementById("conversionValue").textContent = conversion + "%";
+  document.getElementById("resolved").textContent = resolved.toLocaleString();
+  document.getElementById("escalated").textContent = escalated.toLocaleString();
+  document.getElementById("bookings").textContent = bookings.toLocaleString();
 
   document.getElementById("hours").textContent =
-    hours.toLocaleString("en-AU",{
-      maximumFractionDigits:1
-    });
+    hours.toLocaleString("en-AU",{maximumFractionDigits:1});
 
-  document.getElementById("resolutionBar").style.width =
-    resolution + "%";
+  document.getElementById("resolutionBar").style.width = resolution + "%";
 }
 
+/* SUBSCRIPTION REVENUE MODEL */
+
 function calculateRevenue() {
-
-  const customers = Number(
-    document.getElementById("customers").value
-  );
-
-  const price = Number(
-    document.getElementById("price").value
-  );
+  const customers = Number(document.getElementById("customers").value);
+  const price = Number(document.getElementById("plan").value);
 
   const format = new Intl.NumberFormat("en-AU",{
     style:"currency",
