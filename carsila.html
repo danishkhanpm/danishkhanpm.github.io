@@ -4,767 +4,1231 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Car Sila | Product Case Study</title>
+<meta name="description" content="Car Sila product management case study by Danish Khan. A privacy-first vehicle communication platform using QR technology.">
+<title>Car Sila | Product Management Case Study - Danish Khan</title>
 
 <style>
+:root {
+  --navy: #0b1220;
+  --navy2: #172b4d;
+  --blue: #2563eb;
+  --light-blue: #eff6ff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --white: #ffffff;
+  --bg: #f8fafc;
+  --green: #15803d;
+}
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  background: #f8fafc;
-  color: #1e293b;
+  background: var(--bg);
+  color: var(--text);
   line-height: 1.7;
 }
+a { color: var(--blue); }
 nav {
-  background: #0b1220;
-  padding: 20px 8%;
+  background: var(--navy);
+  padding: 17px 7%;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 15px;
+  gap: 14px;
 }
 nav a {
   color: #cbd5e1;
   text-decoration: none;
+  font-size: 14px;
+}
+nav a:hover { color: white; }
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
 }
 .hero {
-  background: linear-gradient(135deg,#0b1220,#172b4d);
+  background: linear-gradient(135deg,var(--navy),var(--navy2));
   color: white;
-  padding: 70px 8%;
+  padding: 85px 8%;
+}
+.hero-inner { max-width: 1150px; margin: auto; }
+.eyebrow {
+  color: #93c5fd;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
 }
 .hero h1 {
-  font-size: clamp(42px,7vw,70px);
-  margin: 10px 0;
+  font-size: clamp(46px,7vw,76px);
+  line-height: 1.1;
+  margin: 14px 0;
 }
 .hero h2 {
   color: #e2e8f0;
+  font-size: clamp(21px,3vw,30px);
   font-weight: 500;
+  max-width: 850px;
+  line-height: 1.4;
 }
-.eyebrow {
-  color: #60a5fa;
-  font-size: 13px;
+.hero p { color: #cbd5e1; max-width: 750px; }
+.hero-actions { margin-top: 25px; }
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 25px;
+}
+.hero-meta span {
+  border: 1px solid #475569;
+  padding: 6px 12px;
+  border-radius: 30px;
+  font-size: 12px;
+  color: #e2e8f0;
+}
+.btn, button {
+  display: inline-block;
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 12px 19px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 2px;
+  cursor: pointer;
+}
+.btn:hover, button:hover { background: #1d4ed8; }
+.btn.secondary {
+  background: transparent;
+  border: 1px solid #94a3b8;
+  color: white;
 }
 section {
   max-width: 1200px;
   margin: auto;
-  padding: 35px 6%;
+  padding: 48px 6%;
+  scroll-margin-top: 20px;
 }
-h2 { font-size: 28px; }
-h3 { color: #0f172a; }
-.label {
-  color: #2563eb;
+.section-label {
+  color: var(--blue);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 2px;
 }
+h2.section-title {
+  font-size: clamp(25px,4vw,34px);
+  line-height: 1.25;
+  color: var(--navy);
+  margin: 9px 0 14px;
+}
+.section-intro {
+  color: var(--muted);
+  max-width: 850px;
+  margin-bottom: 25px;
+}
+h3 { color: var(--navy); margin-top: 0; }
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit,minmax(235px,1fr));
+  gap: 18px;
+}
+.grid.two {
+  grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
 }
 .card {
   background: white;
-  padding: 25px;
-  border: 1px solid #e2e8f0;
+  padding: 24px;
+  border: 1px solid var(--border);
   border-radius: 14px;
-  box-shadow: 0 5px 15px #00000008;
+  box-shadow: 0 5px 16px #00000006;
+}
+.card p:last-child { margin-bottom: 0; }
+.card-icon {
+  font-size: 27px;
+  margin-bottom: 9px;
 }
 .tag {
   display: inline-block;
-  background: #eff6ff;
-  color: #2563eb;
-  border-radius: 20px;
-  padding: 6px 12px;
+  background: var(--light-blue);
+  color: var(--blue);
+  border-radius: 30px;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  margin: 3px;
+}
+.note {
+  color: var(--muted);
   font-size: 12px;
-  margin: 4px;
+  margin-top: 17px;
 }
-.btn, button {
-  display: inline-block;
-  background: #2563eb;
-  color: white;
-  border: none;
-  padding: 12px 20px;
+.callout {
+  background: #eff6ff;
+  border-left: 4px solid var(--blue);
+  padding: 17px 20px;
   border-radius: 8px;
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  margin: 5px 0;
-}
-button:hover, .btn:hover {
-  background: #1d4ed8;
+  margin: 20px 0;
 }
 .flow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
   gap: 12px;
 }
 .step {
-  flex: 1;
-  min-width: 130px;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  padding: 18px;
-  text-align: center;
-  border-radius: 10px;
-}
-.arrow {
-  color: #2563eb;
-  font-size: 24px;
-}
-.roadmap {
-  border-left: 4px solid #2563eb;
-  padding-left: 25px;
-}
-.phase {
   background: white;
-  padding: 20px;
-  margin-bottom: 20px;
-  border-radius: 10px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 18px;
 }
-.table-wrap { overflow-x: auto; }
+.step-number {
+  color: var(--blue);
+  font-weight: 800;
+  font-size: 12px;
+}
+.step h3 { font-size: 16px; margin: 6px 0; }
+.step p { font-size: 13px; color: var(--muted); margin: 0; }
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
 table {
   width: 100%;
   border-collapse: collapse;
   background: white;
+  min-width: 600px;
 }
 th, td {
-  padding: 14px;
-  border-bottom: 1px solid #e2e8f0;
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--border);
   text-align: left;
+  font-size: 14px;
 }
 th {
-  background: #0f172a;
+  background: var(--navy);
   color: white;
 }
-input, select, textarea {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font: inherit;
-  margin: 8px 0 15px;
+tr:last-child td { border-bottom: 0; }
+.priority {
+  font-weight: 800;
+  color: var(--blue);
+  white-space: nowrap;
 }
-input[type="range"] {
-  padding: 0;
-  accent-color: #2563eb;
+details {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 19px;
+  margin-bottom: 12px;
 }
+summary {
+  cursor: pointer;
+  color: var(--navy);
+  font-weight: 700;
+}
+details p { font-size: 14px; }
+.roadmap {
+  border-left: 3px solid var(--blue);
+  padding-left: 23px;
+}
+.phase {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+.phase ul { margin-bottom: 0; }
+.phase li { margin-bottom: 5px; }
 .metric {
-  background: #eff6ff;
+  background: var(--light-blue);
   border-radius: 12px;
   padding: 20px;
 }
 .metric strong {
   display: block;
-  color: #2563eb;
-  font-size: 30px;
+  color: var(--blue);
+  font-size: 27px;
 }
-.note {
-  font-size: 13px;
-  color: #64748b;
+input, select, textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  margin: 7px 0 14px;
+  background: white;
+  color: var(--text);
 }
+input[type="range"] { accent-color: var(--blue); }
+input[type="checkbox"] { width: auto; }
+label { font-weight: 650; font-size: 14px; }
 .demo {
-  max-width: 430px;
-  margin: auto;
-  border: 8px solid #0f172a;
+  max-width: 510px;
+  margin: 25px auto;
+  border: 8px solid var(--navy);
   border-radius: 28px;
   background: white;
-  padding: 25px;
+  padding: 22px;
+  box-shadow: 0 12px 35px #00000012;
 }
 .demo-header {
-  background: #0f172a;
+  background: var(--navy);
   color: white;
-  padding: 15px;
   text-align: center;
   border-radius: 12px;
+  padding: 17px;
 }
-.vehicle {
+.demo-header strong {
+  font-size: 23px;
+  letter-spacing: 2px;
+}
+.demo-screen { padding: 17px 4px; }
+.demo-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 7px 0;
   background: #f1f5f9;
-  padding: 18px;
-  border-radius: 10px;
-  margin: 20px 0;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.demo-option:hover, .demo-option.selected {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-color: var(--blue);
 }
 .success {
   background: #dcfce7;
   color: #166534;
-  padding: 15px;
-  border-radius: 8px;
-  margin-top: 15px;
+  padding: 14px;
+  border-radius: 9px;
+  margin-top: 14px;
+  font-size: 13px;
 }
-details {
-  padding: 15px;
-  border-bottom: 1px solid #e2e8f0;
-}
-summary {
-  cursor: pointer;
-  color: #2563eb;
-  font-weight: 600;
+.hidden { display: none !important; }
+.roadmap-status {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--blue);
+  letter-spacing: 1px;
 }
 footer {
-  background: #0b1220;
+  background: var(--navy);
   color: #cbd5e1;
-  padding: 30px;
   text-align: center;
+  padding: 35px 20px;
 }
-footer a { color: #60a5fa; }
+footer a { color: #93c5fd; }
+footer p { margin: 7px; }
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 10px 0;
+}
+@media(max-width:650px) {
+  nav { padding: 15px 5%; }
+  .nav-links { gap: 10px; }
+  .nav-links a { font-size: 12px; }
+  .hero { padding: 60px 7%; }
+  section { padding: 35px 5%; }
+  .demo { padding: 15px; }
+}
 </style>
 </head>
 
 <body>
 
 <nav>
-<a href="index.html"><strong>DK. Portfolio</strong></a>
-<a href="#demo">Interactive Demo</a>
-<a href="#roadmap">Roadmap</a>
-<a href="#revenue">Business Model</a>
+  <a href="index.html"><strong>DK. PORTFOLIO</strong></a>
+  <div class="nav-links">
+    <a href="#overview">Overview</a>
+    <a href="#journey">Journey</a>
+    <a href="#prototype">Prototype</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#business">Business Model</a>
+  </div>
 </nav>
 
 <header class="hero">
-<div class="eyebrow">INDEPENDENT PRODUCT DEVELOPMENT</div>
-<h1>Car Sila</h1>
-<h2>Smarter vehicle recovery through QR technology.</h2>
-<p>Automotive SaaS | Fleet Management | Subscription Model</p>
-<a class="btn" href="#demo">Try Interactive Demo</a>
+  <div class="hero-inner">
+    <div class="eyebrow">INDEPENDENT PRODUCT DEVELOPMENT</div>
+    <h1>Car Sila</h1>
+    <h2>Your Car. Your Identity. Your Privacy.</h2>
+    <p>
+      A privacy-first vehicle communication platform that enables
+      people to contact vehicle owners through unique QR codes —
+      without exposing personal phone numbers or requiring an app.
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href="#prototype">Explore Product Prototype</a>
+      <a class="btn secondary" href="https://car-sila.vercel.app/"
+         target="_blank" rel="noopener noreferrer">Visit Live Product ↗</a>
+    </div>
+    <div class="hero-meta">
+      <span>Automotive Technology</span>
+      <span>QR-Based Communication</span>
+      <span>Privacy-First Experience</span>
+      <span>Product Strategy</span>
+    </div>
+  </div>
 </header>
 
-<section>
-<div class="label">01 / PRODUCT OVERVIEW</div>
-<h2>Connecting lost vehicles with their owners</h2>
+<section id="overview">
+  <div class="section-label">01 / PRODUCT OVERVIEW</div>
+  <h2 class="section-title">Making vehicle communication simple and private</h2>
+  <p class="section-intro">
+    Car Sila provides a communication channel between vehicle owners
+    and people who need to contact them. A unique QR code on the
+    vehicle opens a web-based experience for reporting an issue or
+    initiating communication.
+  </p>
 
-<div class="grid">
-<div class="card">
-<h3>Product Vision</h3>
-<p>Provide rental fleet operators with a simple,
-accessible and cost-effective way to reconnect
-with missing vehicles using QR technology.</p>
-</div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">🚘</div>
+      <h3>Product Vision</h3>
+      <p>
+        Make it easier for people to communicate with vehicle owners
+        while reducing the need to share personal contact details.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔐</div>
+      <h3>Core Value Proposition</h3>
+      <p>
+        A vehicle-specific QR identity creates a simple entry point
+        for anonymous communication, predefined reports and
+        notifications.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📱</div>
+      <h3>Accessible Experience</h3>
+      <p>
+        A person scanning the QR code can open the website using a
+        normal phone camera, without installing a separate app.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h3>Commercial Opportunity</h3>
+      <p>
+        A potential subscription-based service for individual
+        vehicle owners and customers managing multiple vehicles.
+      </p>
+    </div>
+  </div>
 
-<div class="card">
-<h3>My Contribution</h3>
-<p>Collaborated with an overseas development team
-on an independent QR-enabled vehicle recovery
-product for the rental car industry.</p>
-</div>
+  <div class="callout">
+    <strong>Product contribution:</strong>
+    Independent product concept and development work, including
+    collaboration with an overseas development team, product
+    requirements, prioritisation, user experience and commercial
+    opportunities.
+  </div>
 
-<div class="card">
-<h3>Business Model</h3>
-<p>Subscription-based automotive software
-targeting rental businesses and fleet operators.</p>
-</div>
-</div>
-
-<p class="note">This case study includes proposed product
-features and illustrative portfolio prototypes.
-Commercial launch status and actual results are not claimed.</p>
+  <p class="note">
+    This case study uses capabilities advertised on the Car Sila
+    website alongside independently developed product-management
+    analysis and portfolio simulations. It does not claim verified
+    commercial performance, customer adoption or revenue.
+  </p>
 </section>
 
 <section>
-<div class="label">02 / PRODUCT DISCOVERY</div>
-<h2>Understanding the customer problem</h2>
+  <div class="section-label">02 / PRODUCT DISCOVERY</div>
+  <h2 class="section-title">Understanding the communication problem</h2>
+  <p class="section-intro">
+    Vehicle-related issues can arise in everyday situations.
+    A person may want to notify a vehicle owner, but may not know
+    how to reach them or may not want to exchange personal details.
+  </p>
 
-<div class="grid">
-<div class="card">
-<h3>Pain Points</h3>
-<ul>
-<li>Missing rental vehicles</li>
-<li>Difficulty identifying vehicle owners</li>
-<li>Manual recovery coordination</li>
-<li>Potential revenue loss from vehicle downtime</li>
-<li>Limited communication with members of the public</li>
-</ul>
-</div>
+  <div class="grid two">
+    <div class="card">
+      <h3>Customer problems</h3>
+      <ul>
+        <li>Difficulty contacting a vehicle owner when an issue arises.</li>
+        <li>Privacy concerns when sharing personal phone numbers.</li>
+        <li>No simple, consistent way to report common vehicle issues.</li>
+        <li>Communication friction between vehicle owners and the public.</li>
+        <li>Managing communication across multiple vehicles can be difficult.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Product hypothesis</h3>
+      <p>
+        If every vehicle has a unique QR identity connected to a
+        privacy-first communication channel, people will have a
+        simpler way to contact the owner and report relevant issues.
+      </p>
+      <p>
+        This could reduce communication friction, improve the
+        vehicle-owner experience and create an opportunity for
+        a scalable service.
+      </p>
+    </div>
+  </div>
 
-<div class="card">
-<h3>Product Hypothesis</h3>
-<p>If rental vehicles carry a unique QR code,
-members of the public can contact the owner
-without needing to identify the rental company
-through traditional channels.</p>
-<p>This could reduce communication friction
-and improve recovery opportunities.</p>
-</div>
-</div>
+  <div class="callout">
+    <strong>Discovery questions to validate:</strong>
+    How frequently do owners receive vehicle-related reports?
+    Which issues are most common? Would owners pay for this service?
+    What level of anonymity and notification control do customers expect?
+  </div>
 </section>
 
 <section>
-<div class="label">03 / CUSTOMER SEGMENTS</div>
-<h2>Target customer personas</h2>
+  <div class="section-label">03 / CUSTOMER SEGMENTS</div>
+  <h2 class="section-title">Who benefits from Car Sila?</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Individual Vehicle Owner</h3>
+      <p>
+        Wants to be reachable when someone notices an issue with
+        their vehicle, without displaying personal contact details.
+      </p>
+      <span class="tag">Primary customer segment</span>
+    </div>
+    <div class="card">
+      <h3>Multi-Vehicle Owner</h3>
+      <p>
+        Needs to manage several vehicles and maintain a separate
+        QR identity for each vehicle through one account.
+      </p>
+      <span class="tag">Potential customer segment</span>
+    </div>
+    <div class="card">
+      <h3>Fleet Operator</h3>
+      <p>
+        Could use a consistent communication approach across
+        vehicles managed by a business or fleet operation.
+      </p>
+      <span class="tag">Potential business segment</span>
+    </div>
+    <div class="card">
+      <h3>Person Scanning the QR Code</h3>
+      <p>
+        Wants a fast, straightforward way to notify the owner
+        about an issue without installing an app.
+      </p>
+      <span class="tag">End user</span>
+    </div>
+  </div>
+  <p class="note">
+    Customer segments are product-planning personas, not confirmed
+    customer demographics.
+  </p>
+</section>
 
-<div class="grid">
-<div class="card">
-<h3>Rental Fleet Owner</h3>
-<p>Needs to minimise vehicle downtime,
-protect assets and manage multiple vehicles.</p>
-<span class="tag">Primary Customer</span>
-</div>
+<section id="journey">
+  <div class="section-label">04 / CUSTOMER JOURNEY</div>
+  <h2 class="section-title">From vehicle registration to communication</h2>
+  <p class="section-intro">
+    The following journey reflects the workflow described on the
+    public Car Sila website.
+  </p>
 
-<div class="card">
-<h3>Rideshare Fleet Operator</h3>
-<p>Needs an accessible vehicle identification
-solution across a distributed rental fleet.</p>
-<span class="tag">Secondary Customer</span>
-</div>
-
-<div class="card">
-<h3>Member of the Public</h3>
-<p>Needs a quick and safe way to report
-a discovered vehicle without exposing
-unnecessary personal information.</p>
-<span class="tag">End User</span>
-</div>
-</div>
+  <div class="flow">
+    <div class="step">
+      <div class="step-number">STEP 01</div>
+      <h3>Register</h3>
+      <p>Owner creates an account and adds vehicle details.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">STEP 02</div>
+      <h3>Generate QR</h3>
+      <p>A unique QR code is created for the vehicle.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">STEP 03</div>
+      <h3>Display</h3>
+      <p>Owner prints or obtains a QR sticker for the vehicle.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">STEP 04</div>
+      <h3>Scan</h3>
+      <p>A person scans the code using a phone camera.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">STEP 05</div>
+      <h3>Communicate</h3>
+      <p>They submit a report or message through the website.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">STEP 06</div>
+      <h3>Respond</h3>
+      <p>The owner receives a notification and can respond.</p>
+    </div>
+  </div>
 </section>
 
 <section>
-<div class="label">04 / CUSTOMER JOURNEY</div>
-<h2>Proposed vehicle recovery workflow</h2>
-
-<div class="flow">
-<div class="step">1. Register vehicle</div>
-<div class="arrow">&#8594;</div>
-<div class="step">2. Generate QR code</div>
-<div class="arrow">&#8594;</div>
-<div class="step">3. Attach QR sticker</div>
-<div class="arrow">&#8594;</div>
-<div class="step">4. Public scans code</div>
-<div class="arrow">&#8594;</div>
-<div class="step">5. Owner notified</div>
-</div>
+  <div class="section-label">05 / PRODUCT CAPABILITIES</div>
+  <h2 class="section-title">Core features advertised by Car Sila</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Unique Vehicle QR</h3>
+      <p>Each registered vehicle receives its own QR identity.</p>
+    </div>
+    <div class="card">
+      <h3>Anonymous Communication</h3>
+      <p>
+        The website describes communication without revealing
+        the owner's phone number or real name.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Instant Notifications</h3>
+      <p>Owners can receive alerts when a communication event occurs.</p>
+    </div>
+    <div class="card">
+      <h3>Predefined Reports</h3>
+      <p>
+        Example reports include a vehicle blocking access,
+        lights left on, an open window or a minor accident.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Messages and Photos</h3>
+      <p>People can provide additional context with a message or photo.</p>
+    </div>
+    <div class="card">
+      <h3>Multi-Vehicle Management</h3>
+      <p>
+        The website describes the ability to manage multiple
+        vehicles from one account, each with its own QR code.
+      </p>
+    </div>
+  </div>
+  <p class="note">
+    These are descriptions of capabilities advertised on the public
+    website, not an independent technical audit of implementation.
+  </p>
 </section>
 
-<section id="demo">
-<div class="label">05 / INTERACTIVE PROTOTYPE</div>
-<h2>Vehicle recovery demonstration</h2>
+<section id="prototype">
+  <div class="section-label">06 / INTERACTIVE PRODUCT PROTOTYPE</div>
+  <h2 class="section-title">Experience a simulated Car Sila interaction</h2>
+  <p class="section-intro">
+    This portfolio prototype illustrates how a person could scan
+    a vehicle QR code, choose a report type and send an example
+    message to the vehicle owner.
+  </p>
 
-<p>Experience a simulated customer journey after
-discovering a missing rental vehicle.</p>
+  <div class="demo">
+    <div class="demo-header">
+      <strong>CAR SILA</strong><br>
+      <small>Your Car. Your Identity. Your Privacy.</small>
+    </div>
 
-<div class="demo">
-<div class="demo-header">
-<strong>Car Sila</strong><br>
-Vehicle Identification
-</div>
+    <div id="demoStart" class="demo-screen">
+      <div style="text-align:center;padding:20px 5px">
+        <div style="font-size:58px">🚘</div>
+        <h3>Vehicle QR scanned</h3>
+        <p style="font-size:13px;color:#64748b">
+          You are viewing a simulated vehicle communication page.
+        </p>
+        <button onclick="openReport()">Continue to communication</button>
+      </div>
+    </div>
 
-<div id="scanScreen">
-<div style="text-align:center;padding:25px">
-<div style="font-size:65px">&#128663;</div>
-<h3>Vehicle QR Sticker</h3>
-<p>Simulate scanning a Car Sila vehicle sticker.</p>
-<button onclick="scanVehicle()">Simulate QR Scan</button>
-</div>
-</div>
+    <div id="demoForm" class="demo-screen hidden">
+      <div class="callout">
+        <strong>Vehicle communication</strong><br>
+        <small>Select the reason for contacting the owner.</small>
+      </div>
 
-<div id="vehicleScreen" hidden>
-<div class="vehicle">
-<strong>Vehicle identified</strong>
-<p>Vehicle: Toyota Corolla Hybrid</p>
-<p>Registration: DEMO-01</p>
-<p>Fleet: Example Rental Company</p>
-<p>Status: Reported missing</p>
-</div>
+      <label>Choose a report type</label>
+      <div id="reportOptions">
+        <button class="demo-option" type="button" onclick="chooseReport(this,'Vehicle blocking access')">🚧 Vehicle blocking access</button>
+        <button class="demo-option" type="button" onclick="chooseReport(this,'Lights left on')">💡 Lights left on</button>
+        <button class="demo-option" type="button" onclick="chooseReport(this,'Window left open')">🪟 Window left open</button>
+        <button class="demo-option" type="button" onclick="chooseReport(this,'Minor accident or damage')">⚠️ Minor accident or damage</button>
+        <button class="demo-option" type="button" onclick="chooseReport(this,'Other message')">💬 Other message</button>
+      </div>
 
-<label>Vehicle location</label>
-<input id="location" maxlength="150"
-placeholder="Example: Shopping centre car park">
+      <label for="demoMessage">Additional message (optional)</label>
+      <textarea id="demoMessage" rows="3" maxlength="500"
+        placeholder="Add some context for the vehicle owner..."></textarea>
 
-<label>Additional information</label>
-<textarea id="message" rows="3" maxlength="500"
-placeholder="Describe where you found the vehicle"></textarea>
+      <label for="demoPhoto">Photo attachment (simulation only)</label>
+      <input type="file" id="demoPhoto" accept="image/*">
 
-<button onclick="notifyOwner()">
-Simulate Owner Notification
-</button>
+      <button style="width:100%" onclick="submitReport()">Submit simulated report</button>
+      <button style="background:#475569;width:100%" onclick="resetDemo()">Start again</button>
 
-<div id="confirmation" class="success"
-role="status" hidden></div>
+      <div id="demoConfirmation" class="success hidden" role="status"></div>
+    </div>
+  </div>
 
-<button onclick="resetDemo()"
-style="background:#475569">Reset Demo</button>
-</div>
-
-<p class="note">Portfolio simulation only.
-All vehicle details are fictional. No information
-is transmitted and no real owner is contacted.</p>
-</div>
-</section>
-
-<section>
-<div class="label">06 / MVP DEFINITION</div>
-<h2>Feature prioritisation — MoSCoW</h2>
-
-<div class="table-wrap">
-<table>
-<tr>
-<th>Feature</th>
-<th>Priority</th>
-<th>Business Value</th>
-</tr>
-<tr>
-<td>Vehicle registration</td>
-<td>Must Have</td>
-<td>Core vehicle identification</td>
-</tr>
-<tr>
-<td>Unique QR generation</td>
-<td>Must Have</td>
-<td>Enables vehicle scanning</td>
-</tr>
-<tr>
-<td>Mobile contact page</td>
-<td>Must Have</td>
-<td>Connects finder with owner</td>
-</tr>
-<tr>
-<td>Secure owner notification</td>
-<td>Must Have</td>
-<td>Supports recovery coordination</td>
-</tr>
-<tr>
-<td>Fleet management dashboard</td>
-<td>Should Have</td>
-<td>Manages multiple vehicles</td>
-</tr>
-<tr>
-<td>Subscription billing</td>
-<td>Should Have</td>
-<td>Enables commercialisation</td>
-</tr>
-<tr>
-<td>Scan analytics</td>
-<td>Could Have</td>
-<td>Product usage insights</td>
-</tr>
-<tr>
-<td>Live GPS tracking</td>
-<td>Won't Have in MVP</td>
-<td>Additional cost and complexity</td>
-</tr>
-</table>
-</div>
-<p class="note">Proposed prioritisation for this case study.</p>
+  <p class="note" style="text-align:center">
+    Portfolio-only simulation. It does not connect to Car Sila's
+    production system, transmit messages, upload photographs or
+    notify a real vehicle owner.
+  </p>
 </section>
 
 <section>
-<div class="label">07 / PRODUCT REQUIREMENTS</div>
-<h2>User stories and acceptance criteria</h2>
+  <div class="section-label">07 / MVP DEFINITION</div>
+  <h2 class="section-title">Feature prioritisation using MoSCoW</h2>
+  <p class="section-intro">
+    This is an illustrative prioritisation exercise showing how
+    product value, customer experience and delivery complexity
+    could inform an MVP backlog.
+  </p>
 
-<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Priority</th>
+          <th>Rationale</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Vehicle registration</td><td class="priority">Must Have</td><td>Establishes the vehicle identity.</td></tr>
+        <tr><td>Unique QR generation</td><td class="priority">Must Have</td><td>Enables vehicle-specific access.</td></tr>
+        <tr><td>Mobile QR landing page</td><td class="priority">Must Have</td><td>Allows scanning without an app.</td></tr>
+        <tr><td>Anonymous communication</td><td class="priority">Must Have</td><td>Supports the privacy proposition.</td></tr>
+        <tr><td>Owner notifications</td><td class="priority">Must Have</td><td>Ensures the owner can be alerted.</td></tr>
+        <tr><td>Predefined report categories</td><td class="priority">Must Have</td><td>Reduces effort for common reports.</td></tr>
+        <tr><td>Photo and message submission</td><td class="priority">Should Have</td><td>Adds context to a report.</td></tr>
+        <tr><td>Multi-vehicle management</td><td class="priority">Should Have</td><td>Supports owners with several vehicles.</td></tr>
+        <tr><td>Report history and analytics</td><td class="priority">Could Have</td><td>Provides usage and engagement insights.</td></tr>
+        <tr><td>Fleet system integrations</td><td class="priority">Could Have</td><td>Potential future business expansion.</td></tr>
+        <tr><td>Live GPS tracking</td><td class="priority">Won't Have in MVP</td><td>Not required for the privacy-first proposition.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
-<details open>
-<summary>US-001 — Register a vehicle</summary>
-<p><strong>User Story:</strong> As a fleet owner,
-I want to register my vehicle so that it can be
-identified through a unique QR code.</p>
+<section>
+  <div class="section-label">08 / PRODUCT REQUIREMENTS</div>
+  <h2 class="section-title">User stories and acceptance criteria</h2>
+  <p class="section-intro">
+    Sample requirements that demonstrate how product ideas can be
+    translated into testable delivery outcomes.
+  </p>
 
-<h4>Acceptance Criteria</h4>
-<p><strong>Given</strong> I am an authenticated fleet owner,<br>
-<strong>When</strong> I submit valid vehicle details,<br>
-<strong>Then</strong> the system creates a vehicle record
-and generates a unique QR code.</p>
+  <details open>
+    <summary>US-001 — Register a vehicle</summary>
+    <p><strong>User story:</strong> As a vehicle owner, I want to register my vehicle so that I can create a unique QR identity for it.</p>
+    <p><strong>Acceptance criteria:</strong></p>
+    <ul>
+      <li>Given an authenticated user, when valid vehicle details are submitted, then a vehicle profile is created.</li>
+      <li>Each registered vehicle receives a unique QR identifier.</li>
+      <li>Invalid or incomplete information produces clear validation feedback.</li>
+    </ul>
+  </details>
 
-<p><strong>Given</strong> the vehicle already exists,<br>
-<strong>When</strong> I attempt to register it again,<br>
-<strong>Then</strong> the system displays a duplicate
-registration warning.</p>
-</details>
+  <details>
+    <summary>US-002 — Scan a vehicle QR code</summary>
+    <p><strong>User story:</strong> As a person near a vehicle, I want to scan its QR code so that I can access the communication page without installing an app.</p>
+    <p><strong>Acceptance criteria:</strong></p>
+    <ul>
+      <li>Given a valid active QR code, when scanned, then a mobile-friendly web page opens.</li>
+      <li>The scanning user is not required to create an account to initiate a report.</li>
+      <li>An invalid or inactive QR code displays an appropriate message.</li>
+    </ul>
+  </details>
 
-<details>
-<summary>US-002 — Scan vehicle QR code</summary>
-<p><strong>User Story:</strong> As a member of the public,
-I want to scan a vehicle QR code so that I can
-report its location to the owner.</p>
+  <details>
+    <summary>US-003 — Submit an anonymous report</summary>
+    <p><strong>User story:</strong> As a person scanning a vehicle QR code, I want to submit a predefined report without seeing the owner's personal contact details.</p>
+    <p><strong>Acceptance criteria:</strong></p>
+    <ul>
+      <li>The user can select an available report category.</li>
+      <li>The user can enter an optional message.</li>
+      <li>Photo submission is available where supported.</li>
+      <li>The interface does not display the owner's private phone number.</li>
+    </ul>
+  </details>
 
-<h4>Acceptance Criteria</h4>
-<p><strong>Given</strong> the QR code is valid and active,<br>
-<strong>When</strong> I scan it using my smartphone,<br>
-<strong>Then</strong> a mobile-friendly reporting page
-is displayed without requiring an account.</p>
+  <details>
+    <summary>US-004 — Notify the vehicle owner</summary>
+    <p><strong>User story:</strong> As a vehicle owner, I want to receive a notification when someone submits a report so that I can respond promptly.</p>
+    <p><strong>Acceptance criteria:</strong></p>
+    <ul>
+      <li>A valid submitted report triggers the configured notification workflow.</li>
+      <li>The notification identifies the relevant vehicle without exposing unnecessary personal information.</li>
+      <li>Notification failures are logged and surfaced for operational monitoring.</li>
+    </ul>
+  </details>
 
-<p><strong>Given</strong> the QR code is invalid or inactive,<br>
-<strong>When</strong> I scan it,<br>
-<strong>Then</strong> the system displays an appropriate
-error without exposing owner information.</p>
-</details>
+  <details>
+    <summary>US-005 — Manage multiple vehicles</summary>
+    <p><strong>User story:</strong> As an owner with multiple vehicles, I want to manage them from one account so that I can maintain separate QR identities.</p>
+    <p><strong>Acceptance criteria:</strong></p>
+    <ul>
+      <li>The account can display its registered vehicles.</li>
+      <li>Each vehicle has a distinct QR identity.</li>
+      <li>Vehicle details and related reports are associated with the correct vehicle.</li>
+    </ul>
+  </details>
 
-<details>
-<summary>US-003 — Notify vehicle owner</summary>
-<p><strong>User Story:</strong> As a fleet owner,
-I want to receive a vehicle discovery notification
-so that I can coordinate recovery.</p>
-
-<h4>Acceptance Criteria</h4>
-<p><strong>Given</strong> a valid vehicle report,<br>
-<strong>When</strong> the finder submits the report,<br>
-<strong>Then</strong> the system sends a notification
-to the registered owner and records the report.</p>
-
-<p><strong>Given</strong> notification delivery fails,<br>
-<strong>When</strong> the system detects the failure,<br>
-<strong>Then</strong> the failure is logged and
-handled through a controlled retry process.</p>
-</details>
-
-</div>
-<p class="note">Illustrative product requirements,
-not original confidential development documentation.</p>
+  <p class="note">
+    These are portfolio-created requirements and are not represented
+    as original confidential development specifications.
+  </p>
 </section>
 
 <section id="roadmap">
-<div class="label">08 / PRODUCT STRATEGY</div>
-<h2>Proposed product roadmap</h2>
+  <div class="section-label">09 / PRODUCT STRATEGY</div>
+  <h2 class="section-title">Proposed product roadmap</h2>
+  <p class="section-intro">
+    A phased roadmap that balances the core communication experience,
+    customer engagement and future commercial opportunities.
+  </p>
 
-<div class="roadmap">
-<div class="phase">
-<span class="tag">PHASE 1</span>
-<h3>MVP — Vehicle Identification</h3>
-<ul>
-<li>Vehicle registration</li>
-<li>Unique QR code generation</li>
-<li>Public reporting page</li>
-<li>Owner notifications</li>
-</ul>
-</div>
+  <div class="roadmap">
+    <div class="phase">
+      <div class="roadmap-status">PHASE 1 / CORE EXPERIENCE</div>
+      <h3>Vehicle identity and communication</h3>
+      <ul>
+        <li>Vehicle registration and QR generation</li>
+        <li>Mobile-friendly public QR experience</li>
+        <li>Anonymous communication journey</li>
+        <li>Core notification workflow</li>
+        <li>Privacy and access-control foundations</li>
+      </ul>
+    </div>
 
-<div class="phase">
-<span class="tag">PHASE 2</span>
-<h3>Fleet Management</h3>
-<ul>
-<li>Multi-vehicle dashboard</li>
-<li>Missing vehicle status management</li>
-<li>Vehicle report history</li>
-<li>Fleet user access controls</li>
-</ul>
-</div>
+    <div class="phase">
+      <div class="roadmap-status">PHASE 2 / ENGAGEMENT</div>
+      <h3>Reporting and owner experience</h3>
+      <ul>
+        <li>Predefined report categories</li>
+        <li>Photo and message submission experience</li>
+        <li>Conversation and report history improvements</li>
+        <li>Notification preferences and reliability monitoring</li>
+        <li>Customer feedback and usability improvements</li>
+      </ul>
+    </div>
 
-<div class="phase">
-<span class="tag">PHASE 3</span>
-<h3>Commercialisation</h3>
-<ul>
-<li>Subscription billing</li>
-<li>Bulk QR generation</li>
-<li>Customer onboarding</li>
-<li>Product usage analytics</li>
-</ul>
-</div>
+    <div class="phase">
+      <div class="roadmap-status">PHASE 3 / COMMERCIAL GROWTH</div>
+      <h3>Customer and fleet expansion</h3>
+      <ul>
+        <li>Multi-vehicle management enhancements</li>
+        <li>Subscription packaging and billing exploration</li>
+        <li>Customer onboarding improvements</li>
+        <li>Usage analytics and customer insights</li>
+        <li>Fleet customer discovery and pilot opportunities</li>
+      </ul>
+    </div>
 
-<div class="phase">
-<span class="tag">PHASE 4</span>
-<h3>Scale and Expansion</h3>
-<ul>
-<li>Rental platform integrations</li>
-<li>Optional location sharing with consent</li>
-<li>Multilingual support</li>
-<li>Suspicious report detection</li>
-</ul>
-</div>
-</div>
+    <div class="phase">
+      <div class="roadmap-status">PHASE 4 / SCALE</div>
+      <h3>Platform expansion</h3>
+      <ul>
+        <li>Potential fleet platform integrations</li>
+        <li>Multilingual experience</li>
+        <li>Advanced reporting and administration</li>
+        <li>Operational analytics and automation</li>
+        <li>Further privacy and security enhancements</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="note">
+    Proposed roadmap for portfolio discussion. It is not a confirmed
+    delivery schedule or statement of the live product's release plan.
+  </p>
 </section>
 
-<section id="revenue">
-<div class="label">09 / COMMERCIAL STRATEGY</div>
-<h2>Interactive subscription revenue model</h2>
+<section id="business">
+  <div class="section-label">10 / COMMERCIAL STRATEGY</div>
+  <h2 class="section-title">Illustrative subscription revenue model</h2>
+  <p class="section-intro">
+    A simple scenario calculator to explore how a per-vehicle
+    subscription model could scale. Pricing below is hypothetical
+    and is not published Car Sila pricing.
+  </p>
 
-<div class="card">
+  <div class="card">
+    <label for="vehicles">
+      Number of subscribed vehicles:
+      <strong id="vehicleCount">100</strong>
+    </label>
+    <input type="range" id="vehicles" min="0" max="5000"
+      step="50" value="100" oninput="calculateRevenue()">
 
-<label>Number of subscribed vehicles:
-<strong id="vehicleCount">100</strong></label>
+    <label for="price">Illustrative monthly price per vehicle (AUD)</label>
+    <select id="price" onchange="calculateRevenue()">
+      <option value="2.99">$2.99</option>
+      <option value="4.99" selected>$4.99</option>
+      <option value="7.99">$7.99</option>
+      <option value="9.99">$9.99</option>
+      <option value="14.99">$14.99</option>
+    </select>
 
-<input type="range" id="vehicles"
-min="0" max="5000" step="50" value="100"
-oninput="calculateRevenue()">
+    <div class="grid two">
+      <div class="metric">
+        Monthly recurring revenue
+        <strong id="mrr">$499.00</strong>
+      </div>
+      <div class="metric">
+        Annual recurring revenue
+        <strong id="arr">$5,988.00</strong>
+      </div>
+    </div>
 
-<label>Monthly subscription per vehicle (AUD)</label>
-<select id="price" onchange="calculateRevenue()">
-<option value="2.99">$2.99</option>
-<option value="4.99" selected>$4.99</option>
-<option value="9.99">$9.99</option>
-<option value="14.99">$14.99</option>
-</select>
+    <p class="note">
+      Illustrative gross revenue only. Excludes payment processing,
+      hosting, support, taxes, marketing, discounts, refunds and churn.
+      This is not actual Car Sila revenue or a profitability forecast.
+    </p>
+  </div>
 
-<div class="grid">
-<div class="metric">
-Monthly Recurring Revenue
-<strong id="mrr">$499.00</strong>
-</div>
-<div class="metric">
-Annual Recurring Revenue
-<strong id="arr">$5,988.00</strong>
-</div>
-</div>
-
-<p class="note">Illustrative gross subscription revenue
-only. Excludes operating expenses, taxes, discounts
-and customer churn. Not actual Car Sila revenue.</p>
-
-</div>
-</section>
-
-<section>
-<div class="label">10 / PRODUCT ANALYTICS</div>
-<h2>Proposed success metrics</h2>
-
-<div class="table-wrap">
-<table>
-<tr>
-<th>KPI</th>
-<th>Measurement</th>
-</tr>
-<tr>
-<td>Registered Vehicles</td>
-<td>Number of active vehicle registrations</td>
-</tr>
-<tr>
-<td>Monthly Recurring Revenue</td>
-<td>Monthly subscription revenue</td>
-</tr>
-<tr>
-<td>QR Scan Conversion</td>
-<td>Submitted reports / valid scan sessions</td>
-</tr>
-<tr>
-<td>Vehicle Recovery Rate</td>
-<td>Recovered vehicles / reported missing vehicles</td>
-</tr>
-<tr>
-<td>Average Recovery Time</td>
-<td>Time from missing report to confirmed recovery</td>
-</tr>
-<tr>
-<td>Customer Churn</td>
-<td>Lost subscribers / opening subscriber count</td>
-</tr>
-<tr>
-<td>Notification Success Rate</td>
-<td>Delivered notifications / attempted notifications</td>
-</tr>
-</table>
-</div>
-</section>
-
-<section>
-<div class="label">11 / RISK AND COMPLIANCE</div>
-<h2>Proposed product guardrails</h2>
-
-<div class="grid">
-<div class="card">
-<h3>Privacy by Design</h3>
-<p>Protect owner contact information.
-Use secure reporting rather than publicly
-displaying personal details.</p>
-</div>
-
-<div class="card">
-<h3>Security</h3>
-<p>Authenticated fleet accounts, access controls,
-revocable QR identifiers and secure data storage.</p>
-</div>
-
-<div class="card">
-<h3>Fraud Prevention</h3>
-<p>Rate limiting, suspicious report detection
-and controls against unauthorised vehicle access.</p>
-</div>
-
-<div class="card">
-<h3>Location Consent</h3>
-<p>Location sharing must be voluntary.
-No hidden tracking or automatic collection
-of a finder’s location.</p>
-</div>
-</div>
+  <div class="grid" style="margin-top:20px">
+    <div class="card">
+      <h3>Potential customer value</h3>
+      <p>
+        Convenience, privacy and a consistent communication channel
+        for vehicle-related issues.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Potential revenue opportunity</h3>
+      <p>
+        Recurring subscriptions, with possible packages for
+        individual and multi-vehicle customers.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Commercial validation</h3>
+      <p>
+        Test willingness to pay, price sensitivity, customer
+        acquisition cost, retention and support costs.
+      </p>
+    </div>
+  </div>
 </section>
 
 <section>
-<div class="label">12 / PRODUCT MANAGEMENT CAPABILITIES</div>
-<h2>Skills demonstrated through this case study</h2>
+  <div class="section-label">11 / PRODUCT ANALYTICS</div>
+  <h2 class="section-title">Proposed product success metrics</h2>
+  <p class="section-intro">
+    The following metrics could help assess adoption, engagement,
+    customer value and commercial sustainability.
+  </p>
 
-<span class="tag">Product Vision</span>
-<span class="tag">Customer Discovery</span>
-<span class="tag">MVP Definition</span>
-<span class="tag">MoSCoW Prioritisation</span>
-<span class="tag">Commercial Strategy</span>
-<span class="tag">Product Roadmap</span>
-<span class="tag">User Stories</span>
-<span class="tag">Acceptance Criteria</span>
-<span class="tag">Risk Management</span>
-<span class="tag">Overseas Development Collaboration</span>
-<span class="tag">Product Analytics</span>
-<span class="tag">SaaS Business Model</span>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>KPI</th><th>Definition</th><th>Product question</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Registered vehicles</td>
+          <td>Number of active vehicle profiles.</td>
+          <td>Is the product being adopted?</td>
+        </tr>
+        <tr>
+          <td>QR scan rate</td>
+          <td>Valid scans relative to active QR identities.</td>
+          <td>Are vehicle QR codes being used?</td>
+        </tr>
+        <tr>
+          <td>Report conversion</td>
+          <td>Submitted reports divided by valid scan sessions.</td>
+          <td>Do users complete the reporting journey?</td>
+        </tr>
+        <tr>
+          <td>First response time</td>
+          <td>Time between report submission and owner response.</td>
+          <td>Is communication timely?</td>
+        </tr>
+        <tr>
+          <td>Notification delivery rate</td>
+          <td>Successfully delivered notifications divided by attempted notifications.</td>
+          <td>Is the notification experience reliable?</td>
+        </tr>
+        <tr>
+          <td>Monthly active owners</td>
+          <td>Unique vehicle owners active during the month.</td>
+          <td>Are customers returning?</td>
+        </tr>
+        <tr>
+          <td>Multi-vehicle adoption</td>
+          <td>Accounts with more than one registered vehicle.</td>
+          <td>Is the platform useful beyond one vehicle?</td>
+        </tr>
+        <tr>
+          <td>Subscription conversion</td>
+          <td>Paying accounts divided by eligible accounts.</td>
+          <td>Are customers willing to pay?</td>
+        </tr>
+        <tr>
+          <td>Customer churn</td>
+          <td>Subscribers lost during a period relative to opening subscribers.</td>
+          <td>Are customers retaining value?</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">All metrics are proposed. No actual performance figures are claimed.</p>
+</section>
 
-<p><a class="btn" href="index.html">
-Back to Portfolio
-</a></p>
+<section>
+  <div class="section-label">12 / PRIVACY, SECURITY AND RISK</div>
+  <h2 class="section-title">Designing trust into the product</h2>
+  <p class="section-intro">
+    Privacy is central to Car Sila's public value proposition.
+    Product management should consider how the communication
+    experience remains safe, reliable and understandable.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Privacy by Design</h3>
+      <p>
+        Minimise exposure of owner identity and personal contact
+        details. Define what information each user can see.
+      </p>
+    </div>
+    <div class="card">
+      <h3>QR Security</h3>
+      <p>
+        Consider QR replacement, revocation, tampering and
+        protection against unauthorised access.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Abuse and Spam</h3>
+      <p>
+        Consider rate limits, reporting mechanisms, blocking
+        controls and suspicious activity monitoring.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Photo and Data Handling</h3>
+      <p>
+        Define secure upload, access, retention and deletion
+        requirements for submitted photographs and messages.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Notification Reliability</h3>
+      <p>
+        Monitor delivery failures, retries and operational
+        exceptions so important reports are not silently lost.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Ownership Changes</h3>
+      <p>
+        Provide a process to deactivate or transfer a vehicle's
+        QR identity when ownership changes.
+      </p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Security distinction:</strong>
+    The public website describes anonymous and encrypted
+    communication. The controls above are product-management
+    considerations and proposed safeguards, not claims that
+    each control has been independently implemented or audited.
+  </div>
+</section>
+
+<section>
+  <div class="section-label">13 / RELEASE STRATEGY</div>
+  <h2 class="section-title">Proposed release readiness approach</h2>
+
+  <div class="grid two">
+    <div class="card">
+      <h3>Product readiness</h3>
+      <ul>
+        <li>Vehicle registration and QR journey tested.</li>
+        <li>Mobile experience validated across devices.</li>
+        <li>Report categories and submission flows tested.</li>
+        <li>Owner notification workflow validated.</li>
+        <li>Accessibility and usability reviewed.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Operational readiness</h3>
+      <ul>
+        <li>Privacy and data handling reviewed.</li>
+        <li>Support and issue escalation defined.</li>
+        <li>Monitoring and error handling prepared.</li>
+        <li>Customer onboarding information available.</li>
+        <li>Feedback and measurement plan agreed.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:25px">Suggested pilot success criteria</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Area</th><th>Example validation</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Usability</td><td>Users can complete the QR reporting journey without assistance.</td></tr>
+        <tr><td>Reliability</td><td>Valid submissions generate the expected owner notification.</td></tr>
+        <tr><td>Privacy</td><td>Personal contact details are not exposed during the intended journey.</td></tr>
+        <tr><td>Engagement</td><td>Users understand the report categories and complete submissions.</td></tr>
+        <tr><td>Commercial</td><td>Customer interviews validate willingness to pay and pricing expectations.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">
+    These are suggested pilot criteria, not measured results or
+    confirmed release gates.
+  </p>
+</section>
+
+<section>
+  <div class="section-label">14 / PRODUCT MANAGEMENT CAPABILITIES</div>
+  <h2 class="section-title">Product skills demonstrated</h2>
+  <p class="section-intro">
+    This case study illustrates how I approach product thinking,
+    translate customer problems into requirements and connect
+    product decisions with commercial outcomes.
+  </p>
+  <div>
+    <span class="tag">Product Vision</span>
+    <span class="tag">Product Discovery</span>
+    <span class="tag">Customer Personas</span>
+    <span class="tag">Customer Journey Mapping</span>
+    <span class="tag">MVP Definition</span>
+    <span class="tag">MoSCoW Prioritisation</span>
+    <span class="tag">User Stories</span>
+    <span class="tag">Acceptance Criteria</span>
+    <span class="tag">Product Roadmap</span>
+    <span class="tag">Commercial Strategy</span>
+    <span class="tag">Subscription Modelling</span>
+    <span class="tag">Product Analytics</span>
+    <span class="tag">Privacy by Design</span>
+    <span class="tag">Risk Management</span>
+    <span class="tag">Release Readiness</span>
+    <span class="tag">Development Collaboration</span>
+  </div>
+
+  <div class="grid two" style="margin-top:25px">
+    <div class="card">
+      <h3>Explore the live product</h3>
+      <p>See the public Car Sila website and its advertised experience.</p>
+      <a class="btn" href="https://car-sila.vercel.app/"
+         target="_blank" rel="noopener noreferrer">Visit Car Sila ↗</a>
+    </div>
+    <div class="card">
+      <h3>Explore more of my work</h3>
+      <p>Return to my portfolio to explore other product and technology case studies.</p>
+      <a class="btn" href="index.html">Back to Portfolio</a>
+    </div>
+  </div>
 </section>
 
 <footer>
-<p>Car Sila | Product Management Case Study</p>
-<p>Danish Khan</p>
-<a href="https://www.linkedin.com/in/danish-khan-6b1b1062/"
-target="_blank" rel="noopener noreferrer">
-Connect on LinkedIn
-</a>
+  <p><strong>Car Sila | Product Management Case Study</strong></p>
+  <p>Danish Khan</p>
+  <p>
+    <a href="https://www.linkedin.com/in/danish-khan-6b1b1062/"
+       target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    &nbsp; | &nbsp;
+    <a href="https://danishkhanpm.github.io/">Portfolio</a>
+    &nbsp; | &nbsp;
+    <a href="https://car-sila.vercel.app/"
+       target="_blank" rel="noopener noreferrer">Live Car Sila Product</a>
+  </p>
+  <p style="font-size:12px;color:#94a3b8">
+    Independent product case study. Proposed strategies and
+    interactive demonstrations are illustrative unless stated otherwise.
+  </p>
 </footer>
 
 <script>
-function calculateRevenue() {
-  const vehicles = Number(
-    document.getElementById("vehicles").value
-  );
-  const price = Number(
-    document.getElementById("price").value
-  );
+let selectedReport = "";
 
-  const format = new Intl.NumberFormat("en-AU", {
+function openReport() {
+  document.getElementById("demoStart").classList.add("hidden");
+  document.getElementById("demoForm").classList.remove("hidden");
+}
+
+function chooseReport(button, report) {
+  selectedReport = report;
+
+  document.querySelectorAll(".demo-option").forEach(function(option) {
+    option.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+  document.getElementById("demoConfirmation").classList.add("hidden");
+}
+
+function submitReport() {
+  const message = document.getElementById("demoMessage").value.trim();
+  const photo = document.getElementById("demoPhoto").files[0];
+  const confirmation = document.getElementById("demoConfirmation");
+
+  if (!selectedReport) {
+    alert("Please select a report type.");
+    return;
+  }
+
+  confirmation.innerHTML =
+    "<strong>✓ Simulated report submitted</strong><br>" +
+    "Report type: " + escapeHTML(selectedReport) + "<br>" +
+    "Message: " + (message ? escapeHTML(message) : "No additional message") +
+    "<br>Photo: " + (photo ? "A file was selected (not uploaded)" : "No photo selected") +
+    "<br><br><small>This is a local portfolio simulation. No real message or notification was sent.</small>";
+
+  confirmation.classList.remove("hidden");
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char];
+  });
+}
+
+function resetDemo() {
+  selectedReport = "";
+  document.getElementById("demoStart").classList.remove("hidden");
+  document.getElementById("demoForm").classList.add("hidden");
+  document.getElementById("demoMessage").value = "";
+  document.getElementById("demoPhoto").value = "";
+  document.getElementById("demoConfirmation").classList.add("hidden");
+
+  document.querySelectorAll(".demo-option").forEach(function(option) {
+    option.classList.remove("selected");
+  });
+}
+
+function calculateRevenue() {
+  const vehicles = Number(document.getElementById("vehicles").value);
+  const price = Number(document.getElementById("price").value);
+
+  const currency = new Intl.NumberFormat("en-AU", {
     style: "currency",
     currency: "AUD"
   });
 
   document.getElementById("vehicleCount").textContent =
-    vehicles.toLocaleString();
+    vehicles.toLocaleString("en-AU");
 
   document.getElementById("mrr").textContent =
-    format.format(vehicles * price);
+    currency.format(vehicles * price);
 
   document.getElementById("arr").textContent =
-    format.format(vehicles * price * 12);
-}
-
-function scanVehicle() {
-  document.getElementById("scanScreen").hidden = true;
-  document.getElementById("vehicleScreen").hidden = false;
-}
-
-function notifyOwner() {
-  const location =
-    document.getElementById("location").value.trim();
-
-  if (!location) {
-    alert("Please enter an example vehicle location.");
-    return;
-  }
-
-  const confirmation =
-    document.getElementById("confirmation");
-
-  confirmation.hidden = false;
-  confirmation.textContent =
-    "Simulation successful! An owner notification " +
-    "would be generated for this vehicle at: " +
-    location +
-    ". No real notification has been sent.";
-}
-
-function resetDemo() {
-  document.getElementById("scanScreen").hidden = false;
-  document.getElementById("vehicleScreen").hidden = true;
-  document.getElementById("confirmation").hidden = true;
-  document.getElementById("location").value = "";
-  document.getElementById("message").value = "";
+    currency.format(vehicles * price * 12);
 }
 
 calculateRevenue();
